@@ -1,0 +1,20 @@
+{
+  "name": "semsem-beyond-the-stars",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "build": "tsc && vite build --base=./",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "author": "Ali Safaa Hussein",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/amiri": "^6.0.1",
+    "@fontsource/cinzel": "^6.0.1",
+    "@fontsource/cormorant-garamond": "^6.0.2",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  },
+  "private": "true"
+}

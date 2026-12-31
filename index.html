@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d28"><title>Semsem — Beyond the Stars</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='gold' d='M10 0L12 8L20 10L12 12L10 20L8 12L0 10L8 8Z'/%3E%3C/svg%3E">
+</head><body>
+<div id="sky"></div><canvas aria-hidden="true"></canvas>
+<header><button id="back" aria-label="Previous scene">←</button><div id="date"><b>✧</b> 31 DEC 2026</div>
+<aside><button id="sound" aria-label="Music controls" aria-expanded="false"><i></i><i></i><i></i><i></i><i></i><span>Sound off</span></button>
+<button id="map" aria-label="My discoveries"><svg width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor"><path d="M5 19L10 6L17 15L24 8M17 15L21 23"/><g fill="currentColor"><circle cx="5" cy="19" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="17" cy="15" r="2"/><circle cx="24" cy="8" r="1.6"/><circle cx="21" cy="23" r="1.6"/></g></svg></button></aside></header>
+<div id="mixer" hidden><button id="play">Play</button><input type="range" aria-label="Volume" value="55"><button id="mute">Mute</button><small role="status"></small></div>
+<main tabindex="-1"></main><footer aria-label="Scene progress"></footer>
+<dialog><button id="close" aria-label="Close">×</button><section></section></dialog>
+<script type="module" src="./main.ts"></script></body></html>

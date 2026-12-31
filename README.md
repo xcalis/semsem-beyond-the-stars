@@ -1,0 +1,17 @@
+# SEMSEM — Beyond the Stars
+
+A New Year gift for سمسم, developed by Ali Safaa Hussein.
+
+[Open the experience](https://xcalis.github.io/semsem-beyond-the-stars/)
+
+A TypeScript and Vite site with a Canvas 2D particle scene, SVG ornaments, locally hosted fonts and an original piano score. The clock takes its reference time from a same-origin HTTP Date header and tracks elapsed time using performance.now(). Midnight in Baghdad is 2026-12-31 21:00:00 UTC. An internet connection is required for the initial time check. This is a presentation gate on a public static site. Source files and bundled assets are public.
+
+Browsers that block audible autoplay need a tap to start audio. Discoveries are saved locally when browser storage is available. Replay keeps the discoveries.
+
+## Development
+
+Use Node 24, npm ci and npm run dev. Run npm run build for type checking and production compilation, then npm run preview. Relative paths support GitHub project Pages. Pushes to main trigger the Pages workflow.
+
+## Credits
+
+Sky artwork created with OpenAI Image Generation. Instrumental generated with Sound. Amiri, Cinzel and Cormorant Garamond are bundled through Fontsource. Font licenses are included in public/.

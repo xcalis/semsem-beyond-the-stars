@@ -1,0 +1,19 @@
+#stage .floorToy{width:8.4%;aspect-ratio:1;left:60%;top:80%;min-width:36px;min-height:36px;pointer-events:auto;touch-action:none;isolation:isolate;z-index:1}
+.floorToy:before{content:'';position:absolute;left:-90%;width:160%;height:51%;top:39%;border-bottom:2px solid #c54650;border-radius:50%;transform:rotate(12deg)}
+.floorToy svg{display:block;width:100%;filter:drop-shadow(3px 4px 2px #7536276b);animation:rolling 3.5s infinite ease-in-out}
+@keyframes rolling{30%{transform:translate(64%,-18%) rotate(79deg)}45%{transform:translate(76%,0) rotate(91deg)}76%{transform:translate(-24%,4%) rotate(-24deg)}}
+@media(min-aspect-ratio:4/5){#stage .floorToy{width:4.2%;left:64%;top:81%}}
+.playMat{position:relative;aspect-ratio:360/286;width:min(100%,375px);padding:0;margin:12px auto;isolation:isolate;background:radial-gradient(ellipse at 50% 88%,#e9bda54d,transparent 53%);border-radius:50%;user-select:none}
+.kitten{width:100%;height:100%;overflow:visible;display:block;cursor:pointer}
+.catHead,.bodyKit,.look{transition:transform .12s ease-out}
+.catHead{transform-origin:180px 132px;transform:translateY(calc(var(--follow)*5px)) rotate(calc(var(--look)*11deg))}
+.bodyKit{transform:translateX(calc(var(--look)*44px))}
+.look{transform:translate(calc(var(--look)*3px),calc(var(--follow)*3px))}
+.catEye{transform-origin:center;transform-box:fill-box;animation:blinkCat 3.8s infinite}
+.catTail{transform-origin:219px 211px;animation:kittyFlick 1.25s ease-in-out infinite alternate}
+@keyframes kittyFlick{to{transform:rotate(-19deg) translate(-6px,4px)}}
+#yarn{position:absolute;translate:-50% -50%;top:82%;width:17%;height:auto;aspect-ratio:1;cursor:grab;touch-action:none;transition:none;filter:drop-shadow(1px 3px 2px #87423466)}
+#yarn svg{width:100%;display:block;pointer-events:none}
+#yarn:active{cursor:grabbing}
+#gameHint{min-height:3.2em}
+@media(max-height:520px){.playMat{width:min(96%,55dvh)}}

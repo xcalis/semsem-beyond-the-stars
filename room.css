@@ -4,7 +4,7 @@
 #atelier:active{cursor:grabbing}
 #stage{position:absolute;inset:-100%;margin:auto;width:max(104vw,58.53dvh);height:max(104dvh,184.79vw);background:url('/room.webp') center/100% 100% no-repeat;will-change:transform}
 #stage>*{position:absolute;pointer-events:none}
-#stage .deskBook,#stage .spot{pointer-events:auto;touch-action:none}
+#stage .deskBook,#stage .spot,#stage .floorToy{pointer-events:auto;touch-action:none}
 #stage .pins{inset:0}
 .spot,.pin{position:absolute;left:clamp(calc((100% - 100vw) / 2 + 23px),var(--x),calc((100% + 100vw) / 2 - 23px));top:clamp(calc((100% - 100dvh) / 2 + 80px),var(--y),calc((100% + 100dvh) / 2 - 137px));translate:-50% -50%;display:grid;place-items:center;font:23px Georgia}
 .spot i,.pin{font-style:normal;border:1px solid #fff6df;background:#fff7eabf;color:#94374c;box-shadow:0 2px 6px #58261666,0 0 0 5px #fff7e93b;border-radius:50%}
@@ -13,6 +13,12 @@
 @keyframes halo{to{box-shadow:0 2px 6px #58261666,0 0 0 9px #fff7e918;background:#fffbef}}
 #stage .deskBook{top:44.3%;left:25.9%;width:37%;aspect-ratio:1.19;transform-origin:0 0;transform:matrix(1,-.156,.398,1,0,0);overflow:visible}
 #stage .deskBook:hover{scale:1}
+#stage .deskBook:focus-visible{outline:3px dotted #844037}
+#stage .spot:hover i{color:#fff;background:#954047}
+@media (min-aspect-ratio:4/5) and (max-aspect-ratio:6/5){
+ .spot[data-do=calendar]{margin-top:6dvh}
+ .spot[data-do=mirror]{margin-top:7dvh}
+}
 .folio{position:absolute;inset:0;display:block;isolation:isolate;border-radius:3%;background:linear-gradient(140deg,#8c3a3b,#c96762 76%,#6a3322);box-shadow:1px 3px 1px #6e3a23,3px 6px 8px #66351794;animation:settle 4.2s infinite ease-in-out;pointer-events:none}
 .leaf,.turnLeaf{position:absolute;inset:3% 2% 5%;background:linear-gradient(104deg,#f6e5c5,#fffef2 18%,#fffaf1 65%,#fff2d8);border-radius:1.5%;box-shadow:0 1px #b39277,0 3px #fff0d6,0 4px #cca994,0 5px #fff5dd}
 .leaf:before,.turnLeaf:before{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle,#d3b68c7a .6px,transparent .9px) 0 0/6% 7.5%;opacity:.6}
@@ -108,7 +114,7 @@ body:not(.reading) footer{display:none}
 #clock strong{font:normal clamp(31px,5dvh,50px)/1.1 Georgia,serif;letter-spacing:.02em;font-variant-numeric:tabular-nums}
 #clock small,#zone{font:clamp(14px,2.1dvh,19px)/1.45 Amiri;letter-spacing:0;text-shadow:none;color:#844035;margin:1px auto}
 #zone{border-top:1px solid #bb84554f;width:fit-content;max-width:100%;padding:3px 8px 0}
-.greeting{width:fit-content;max-width:94%;min-width:min(300px,88vw);top:max(10dvh,calc(65px + env(safe-area-inset-top)));padding:10px 20px}
+.greeting{width:fit-content;max-width:min(76vw,460px);min-width:min(280px,76vw);top:max(10dvh,calc(65px + env(safe-area-inset-top)));padding:10px 20px}
 .greeting h1{font-size:clamp(21px,3.5dvh,33px)}
 .greeting p{font-size:clamp(16px,2.4dvh,20px);line-height:1.35;margin:3px auto}
 .roomActions,#tour{position:absolute;bottom:max(3dvh,calc(8px + env(safe-area-inset-bottom)));width:100%;left:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;padding:0 10px;pointer-events:none}
@@ -140,6 +146,9 @@ body:not(.reading) footer{display:none}
  header{padding-inline:7px}
  #motion{padding:0 8px;font-size:16px}
  [data-scene] aside{gap:3px}
+ .greeting{padding-inline:7px}
+ .greeting h1{font-size:20px}
+ .greeting p{font-size:15px}
  .roomActions button,.roomActions .cta{font-size:16px;padding:4px 9px}
  .roomActions{gap:4px}
 }
@@ -207,13 +216,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #a5444d;outline-offse
 .visit{position:relative;width:min(100%,48dvh);aspect-ratio:1;border-radius:18px;margin:auto;background:center/cover}
 .garden{background-image:url('/garden.webp')}.house{background-image:url('/doll.webp')}
 .postcard,#gameHint{margin-top:12px;font:20px/1.55 Amiri}
-.playMat{position:relative;margin:auto;width:min(100%,330px);padding-bottom:50px}
-.kitty{width:74%}
-.tail,.paw,.blinking{transform-origin:center;transform-box:fill-box;animation:wag .7s infinite alternate ease-in-out}
-.paw{animation-duration:.46s}.blinking{animation:blinkCat 3.5s infinite}
-#yarn{font-size:38px;position:absolute;bottom:2px;left:40%;transition:left .35s}
 @keyframes blinkCat{0%,93%,100%{scale:1 1}96%{scale:1 .09}}
-@keyframes wag{to{rotate:-16deg;translate:0 -5%}}
+
 @media(max-height:500px) and (orientation:landscape){
  .reading main{padding:56px 10px 10px}
  .greeting{display:none}
@@ -222,3 +226,13 @@ button:focus-visible,input:focus-visible{outline:3px solid #a5444d;outline-offse
 @media(prefers-reduced-motion:reduce){.petalFall,.steam,.flutter,.purr{display:none}}
 .celebration{position:fixed;inset:0;overflow:hidden;z-index:7;pointer-events:none}
 .celebration i{position:absolute;top:76%;width:10px;height:15px;border-radius:80% 10% 83% 24%}
+@media(max-aspect-ratio:4/5){
+ .greeting{width:min(76vw,415px);padding:9px 5px}
+ .greeting h1{font-size:clamp(20px,6.85vw,31px)}
+ .greeting p{font-size:clamp(15px,4.7vw,21px)}
+ .spot[data-do=calendar]{left:calc((100% - 100vw) / 2 + max(23px,7vw))}
+ .spot[data-do=mirror]{left:calc((100% + 100vw) / 2 - max(23px,7vw))}
+}
+@media(max-height:610px) and (orientation:portrait){
+ .spot[data-do=kitten]{top:calc((100% + 100dvh) / 2 - 137px)}
+}

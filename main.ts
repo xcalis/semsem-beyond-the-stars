@@ -11,8 +11,10 @@ import '@fontsource/amiri/arabic-400.css'
 import './style.css'
 import './art.css'
 import './experience.css'
+import {kitten,playWithCat} from './kitten'
+import {turnPaper,writePaper} from './journal'
 import {music} from './music'
-import {roomMarkup,actions,createRoom,labelList,visit,kitten} from './room'
+import {roomMarkup,actions,createRoom,labelList,visit} from './room'
 import {notebook,animateBook} from './notebook'
 import './room.css'
 
@@ -20,6 +22,12 @@ const $=(q:string)=>document.querySelector<HTMLElement>(q)!
 const main=$('main'), modal=$('dialog') as HTMLDialogElement
 const switchRoom=createRoom()
 const soundtrack=music()
+const cue=soundtrack.cue
+document.addEventListener('paperturn',e=>{
+ if(!(e.target as HTMLElement).closest('dialog:not([open])')&&!document.body.classList.contains('reading')){
+   cue('page');cue('pen',.54)
+ }
+})
 let rainMode=false
 const title='<h1>مرسم سمسم</h1>'
 const ar=(s:string)=>'<p lang="ar" dir="rtl">'+s+'</p>'
@@ -47,7 +55,7 @@ function keep(key:string,set:Set<number>,n:number){
 const found=loadSet('semsem2027',20),seen=loadSet('semsem-stars',30),read=loadSet('semsem-jan',31)
 const little=(text:string,action:string)=>`<button class="little" lang="ar" dir="rtl" data-do="${action}">${text}</button>`
 const titleAr=(text:string)=>`<h3 lang="ar" dir="rtl">${text}</h3>`
-const badge=(n:number)=>found.has(n)?'❀':'❀'
+const badge=(n:number)=>found.has(n)?'✓':'❀'
 const hint=(n:number)=>little(badge(n)+' '+clues[n],'item'+n)
 function counter(){
  $('#map').dataset.total=String(found.size)
@@ -92,6 +100,10 @@ function content(){
 }
 function show(i:number){
  if(!unlocked||i<0||i>11||i===11&&found.size<20||i===6&&count<8&&!found.has(1))return
+ if(i>0&&scene>0&&!(scene===5&&i===5)){
+   const oldPage=Number(main.querySelector('article small')?.textContent?.split('/')[0])
+   turnPaper(main,cue,i<scene||i===4&&scene===4&&page+1<oldPage)
+ }else if(i!==0)cue('page')
  if(i===4&&scene!==4)page=scene===5?pages.length-1:0
  scene=i;soundtrack.finale(i===11)
  document.body.dataset.scene=String(i)
@@ -106,16 +118,21 @@ function show(i:number){
  $('footer').innerHTML=names.map((name,j)=>`<i class="${i===j?'active':''}"></i>`).join('')+'<span class="sr">'+names[i]+'</span>'
  draw(main)
  if(i===10)animateMemory($('.memory'))
- if(i===11&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   main.querySelectorAll<HTMLElement>('.lastPage p,.lastPage blockquote,.lastPage small').forEach((line,j)=>{
-     const rtl=line.lang==='ar',delay=1300+j*1450
-     line.animate([{clipPath:rtl?'inset(0 0 0 100%)':'inset(0 100% 0 0)',opacity:.1},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:1350,delay,fill:'both'})
-     const nib=document.createElement('span')
-     nib.className='nib';nib.setAttribute('aria-hidden','true')
-     nib.innerHTML='<svg width="32" height="32" viewBox="0 0 48 48"><path fill="#c49164" stroke="#ffefbb" stroke-width="2" d="M2 45L5 33L35 3Q45 0 45 12L13 42ZM6 33L13 41M29 11L36 19"/></svg>'
-     line.append(nib)
-     nib.animate([{left:rtl?'96%':'0%',opacity:1},{left:rtl?'0%':'94%',opacity:1}],{delay,duration:1350})
-   })
+ if(i>0){
+   const sheet=main.querySelector<HTMLElement>('section')!
+   if(i===4){
+     sheet.insertAdjacentHTML('beforeend',little('فهرس الدفتر','index'))
+     let x=0,y=0
+     const article=sheet.querySelector('article')!
+     article.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true})
+     article.addEventListener('touchend',e=>{
+       const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y
+       if(Math.abs(dx)<70||Math.abs(dx)<1.6*Math.abs(dy))return
+       if(dx>0&&page<pages.length-1){page++;show(4)}
+       else if(dx<0&&page>0){page--;show(4)}
+     },{passive:true})
+   }
+   if(i!==10)writePaper(sheet,cue,'article p,article blockquote,.lastPage p,.lastPage blockquote,:scope > p,:scope > blockquote',330)
  }
  if(i===4){
    const nav=$('.paperNav')
@@ -138,10 +155,18 @@ function roomPop(title:string,text:string,art:Sketch){
 }
 function zoomBook(){
  pop(titleAr('دفتر سمسم')+'<div class="zoomPaper">'+notebook()+'</div>'+
- little('قلّبي الصفحة','newSketch')+(unlocked?little('هسّه دورچ ترسمين','studio'):'')+
+ little('قلّبي الصفحة','newSketch')+(unlocked?little('فهرس الدفتر','index')+little('هسّه دورچ ترسمين','studio'):'')+
  '<div class="miniCaption" lang="ar" dir="rtl">فراشة، وردة، وبزونة… شنو تتوقّعين أرسم بعد؟</div>','zoom')
  const next=animateBook(modal.querySelector<HTMLElement>('.folio')!)
  modal.querySelector<HTMLButtonElement>('[data-do="newSketch"]')!.onclick=next
+}
+function indexBook(){
+ pop(titleAr('فهرس دفتر سمسم')+
+ '<div class="ribbons" lang="ar" dir="rtl">'+
+ little('رسالتي إلچ · ٢٠ ورقة','letter')+little('الأسرار العشرين','map')+
+ little('٣٠ شغلة أحبّها بيچ','stars')+little('ظروف يناير','calendar')+
+ little('الرسمة الزرگة','memory')+little('هسّه دورچ ترسمين','studio')+
+ little('لعبي ويا البزونة','kitten')+little('أغراض الغرفة','objects')+'</div>','index')
 }
 function visitPlace(place:string,part=-1){
  pop(visit(place,part)+little('رجوع للغرفة','room'),'visit')
@@ -155,19 +180,23 @@ function visitPlace(place:string,part=-1){
    }
  })
 }
-let yarnCount=0
-function playYarn(){
- const n=++yarnCount
- if(n===3){reveal(11);return}
- $('#yarn').style.left=n===1?'6%':'70%'
- $('#gameHint').textContent=n===1?'بعد مرّتين…':'وحدة بعد!'
+function play(){
+ pop(kitten(!unlocked),'kitten')
+ playWithCat(cue,()=>reveal(11),!unlocked)
 }
 function pop(s:string,kind=''){
+ const sheet=$('dialog section')
+ sheet.dispatchEvent(new Event('finish-writing'))
+ if(modal.open&&modal.dataset.kind!==kind)turnPaper(modal,cue,kind==='map'||kind==='calendar'||kind==='index')
+ else if(!modal.open&&kind!=='kitten')cue('page')
  modal.dataset.kind=kind
  $('dialog section').innerHTML=s
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
  draw(modal)
+ if(['note','day','room','zoom','map','calendar'].includes(kind)){
+   writePaper(sheet,cue,':scope > p,.miniCaption',280)
+ }
 }
 const returnMap=()=>little('خريطة الأسرار · '+found.size+' من 20','map')+(found.size===20?button(scene===10?'النهاية السرّية':'بعدني مخبّي شي',scene===10?'goto11':'goto10'):'')
 function discoveries(){
@@ -206,6 +235,7 @@ function chooseReason(n:number){
  $('dialog section > small').textContent=seen.size+' / 30'
  $('#reason').innerHTML=ar(reasons[n])+(seen.size===30?little('❀ اكتمل البستان','reward'):'')
  if(seen.size===30)$('dialog section > .little').textContent='خريطة الأسرار · '+found.size+' من 20'
+ writePaper($('#reason'),cue,'p',10)
  $('#reason').scrollIntoView({block:'nearest'})
 }
 const artOfDay:Sketch[]=['rose','butterfly','keyhole','birds','heart','flower','quill','cat','tree','brushes','artist','bouquet','hand','signature','tulip','tea','boat','umbrella','peaks','candle','book','camera','berry','rain','key','shell','kite','home','pair','clock','dawn']
@@ -265,12 +295,17 @@ function item(n:number){
 }
 $('#draw').onclick=openStudio
 $('#close').onclick=()=>modal.close()
+modal.addEventListener('close',()=>{$('dialog section').dispatchEvent(new Event('finish-writing'))})
+document.addEventListener('pointerdown',e=>{
+ if((e.target as Element).closest('#paper canvas'))cue('pen')
+},{passive:true})
 $('#map').onclick=discoveries
 $('#back').onclick=()=>{if(scene===7&&!found.has(1)&&count<8){show(0)}else if(scene===4&&page>0){page--;show(4)}else show(scene-1)}
 document.addEventListener('click',e=>{
  const b=(e.target as Element).closest<HTMLButtonElement>('[data-do]')
  const a=b?.dataset.do
  if(!a||!b)return
+ if(a==='kitten'){play();return}
  if(a==='zoomBook'){zoomBook();return}
  if(a==='rain'){toggleRain();return}
  if(a==='listen'){void soundtrack.start();return}
@@ -289,20 +324,20 @@ document.addEventListener('click',e=>{
 
  if(a==='memory'){modal.close();show(10)}
  if(a==='garden'||a==='house')visitPlace(a)
+ if(a==='index')indexBook()
+ if(a==='letter'){modal.close();show(4)}
  if(a==='objects')pop(titleAr('شنو نفتح هالمرّة؟')+labelList()+little('دفتر الرسم','studio'),'objects')
  if(a==='mirror')roomPop('من المراية','سمسم، شتگولين لو أرسمچ؟ أول شي أبدي بيه ضحكتچ. والباقي أخليچ إنتِ تختارين ألوانه.','artist')
- if(a==='kitten'){yarnCount=0;pop(kitten(),'kitten')}
- if(a==='yarn')playYarn()
  if(a==='drawer')discoveries()
  if(a==='flowers')blossom()
  if(a==='palette')paintScene()
  if(a==='coffee')roomPop('استراحة صغيرة','الگهوة عليّ، والرسمة عليچ. خلّينا نختار فنجان واحد ونرسمه اثنيناتنا، وآني من هسّه أعرف رسمتي راح تضحّكچ.','tea')
  if(a==='stars')room()
  if(a==='reward'&&seen.size===30)reveal(18)
- if(a==='studio')openStudio()
+ if(a==='studio'){cue('page');openStudio()}
  if(a==='turn'&&page<pages.length-1){page++;show(4)}
  if(a==='next')show(scene+1)
- if(a==='open'){b.classList.add('opening');b.disabled=true;setTimeout(()=>{if(b.isConnected)show(4)},560)}
+ if(a==='open'){cue('page');b.classList.add('opening');b.disabled=true;setTimeout(()=>{if(b.isConnected)show(4)},560)}
  if(a==='map')discoveries()
  if(a==='replay'){count=0;show(0)}
  if(a==='star'){

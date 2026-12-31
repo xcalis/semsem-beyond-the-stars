@@ -1,0 +1,61 @@
+/* A cream page block, rose linen cover, brass spirals and a tucked ribbon. */
+:root{
+ --stationery:linear-gradient(90deg,#e9bb8438,transparent 5%,transparent 89%,#a579411c 96%,#ffeac5 99%),
+   repeating-linear-gradient(0deg,#b3783e06 0 1px,transparent 1px 4px),linear-gradient(114deg,#fff5df,#fffdf5 35%,#fff7e7 82%,#f9eacd);
+ --paper-edge:0 2px 0 #efd8b6,1px 4px #fff9e6,1px 5px #d7b68e,2px 7px #fff9e6,2px 9px #a5524b,0 11px 20px #622c1c50;
+}
+body.reading main section,body dialog:not(#studio),body:not([data-scene]) dialog:not(#studio){
+ position:relative;background:var(--stationery);border:solid #a95851;border-width:5px 7px 4px 4px;border-radius:11px 16px 16px 10px;
+ box-shadow:var(--paper-edge);text-shadow:none
+}
+body.reading main section{padding:22px clamp(27px,6vw,56px) 20px clamp(13px,4vw,36px);animation:none;margin-block:auto}
+body.reading main{padding-bottom:20px}
+body dialog:not(#studio){position:fixed;padding:42px clamp(22px,6vw,34px) 15px 12px;scrollbar-width:none}
+body dialog section,body:not([data-scene]) dialog section{position:relative;background:transparent;animation:none;text-shadow:none}
+body.reading main section:after,body dialog:not(#studio):after{
+ content:'';position:absolute;pointer-events:none;top:14px;right:-10px;bottom:12px;width:32px;z-index:3;
+ background:linear-gradient(180deg,#60321d 0%,#f7d79c 23%,#fff7da 36%,#d1975a 49%,#934d23 75%,#744129 100%) right 6px/80% 6px repeat-y,
+ radial-gradient(circle at 9px 9px,#533227 0 3px,#cdac82 3.5px,transparent 5px) 0 0/100% 28px;
+ mask:repeating-linear-gradient(180deg,transparent 0 5px,#000 5px 12px,transparent 12px 28px);
+ filter:drop-shadow(1px 2px 1px #5329186e)
+}
+body.reading main section:after,body dialog:not(#studio):after{
+ background:radial-gradient(circle at 8px 9px,#76452c 0 2px,transparent 4px) 0 0/100% 28px,
+ linear-gradient(180deg,transparent 5px,#6e3318 5.5px,#ebb36b 7px,#fffad9 8px,#e3ae69 9px,#6c3a1a 11px,transparent 12px) right top/76% 28px repeat-y;
+ mask:none
+}
+body dialog:not(#studio):after{right:-3px;width:25px}
+body.reading main section:before{content:'';position:absolute;top:-5px;left:7%;width:22px;height:47px;background:linear-gradient(90deg,#76212d,#ce646a 23%,#a94451 72%,#77202a);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.reading .label,dialog .label{font:24px/1.48 Amiri;letter-spacing:0;text-transform:none}
+body.reading main section article{animation:none;text-align:right}
+body.reading article h3,body.reading article small{text-align:center}
+body[data-scene="4"] article p,body.reading .lastPage p{
+ background:repeating-linear-gradient(transparent 0 calc(1.75em - 1px),#ad82652b calc(1.75em - 1px) 1.75em);
+ line-height:1.75;text-wrap:pretty
+}
+body[data-scene="4"] article blockquote{margin:14px auto;text-align:left;color:#734441;line-height:1.28}
+.reading article .little{display:block;margin:auto}
+.reading .cta{direction:rtl}
+body #close{top:-39px;float:left;margin:-40px 0 0 -6px;z-index:6}
+#reason{position:relative}
+.writer{position:absolute;left:0;top:0;transform-origin:2px 73px;pointer-events:none;opacity:0;z-index:5;filter:drop-shadow(3px 4px 2px #40211850)}
+.curlPage{z-index:6;pointer-events:none;overflow:hidden;box-shadow:-6px 5px 18px #63341c5c;border-radius:10px;background:var(--stationery);font:22px/1.75 Amiri;color:#663a2e}
+.curlPage div{padding:48px 32px;opacity:.75;text-align:start}
+.curlPage:after{content:'';position:absolute;inset:0;background:linear-gradient(108deg,transparent 25%,#ad6d3b42 44%,#fffdf8c4 50%,transparent 66%) center/240% 100%;animation:fold .59s ease both}
+@keyframes fold{from{background-position:100% center}to{background-position:0 center}}
+.ribbons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px auto}
+.ribbons button{font:19px/1.5 Amiri;background:#f6d6cc;border:1px solid #d8a798;border-radius:8px;padding:9px 4px;color:#76393a;margin:0;box-shadow:1px 3px 4px #85311c18}
+.ribbons button:nth-child(4n+2),.ribbons button:nth-child(4n+3){background:#e4ecda;border-color:#bdc694;color:#415329}
+.ribbons button:nth-child(odd){rotate:-1.5deg}
+.ribbons button:nth-child(even){rotate:1deg}
+body .tiles button,body .days button{transition:background .25s,transform .25s}
+body .tiles button:active,body .days button:active{transform:rotate(-3deg) translateY(-4px)}
+body .tiles button.done:hover,body .days button.done:hover,body .paperNav [aria-current=true]:hover,body .skyGrid .done:hover{color:white}
+@media(max-width:400px){
+ body.reading main{padding-inline:9px}
+ body.reading main section{padding-inline:12px 24px}
+ .reading main section .label{font-size:21px}
+ body dialog:not(#studio){padding-inline:9px 21px}
+ .label:before,.label:after{margin:0 6px}
+}
+@media(max-height:500px) and (orientation:landscape){body.reading main{padding-top:57px}}

@@ -84,6 +84,7 @@ export function animateBook(root:HTMLElement,first=0){
    cancelAnimationFrame(frameId)
    flip?.cancel()
    root.classList.remove('complete')
+   root.dispatchEvent(new CustomEvent('paperturn',{bubbles:true}))
    index=(index+1)%studies.length
    if(!reduced.matches){
      // The top edge stays on the wire binding as the finished page lifts.

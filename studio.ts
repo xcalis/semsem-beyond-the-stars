@@ -1,11 +1,11 @@
-import {sketch,draw,type Sketch} from './illustrations'
+import {art,sketch,draw,type Sketch} from './illustrations'
 type Stroke={color:string,points:[number,number][]}
 const strokes:Stroke[]=[]
 const colors=['#ffde9d','#f7f5ff','#f7a6c8','#b79af7','#77dedc']
 let color=colors[0]
-const studies:Sketch[]=['rose','butterfly','birds','heart','moon','flower','quill']
+const studies:Sketch[]=Array.from(new Set<Sketch>(["rose","butterfly","birds","heart","moon","flower","quill",...Object.keys(art) as Sketch[]]))
 let study=0
-export function studio(){
+export function studio(onInk=()=>{}){
  const box=document.querySelector<HTMLDialogElement>('#studio')!
  box.innerHTML=`<button class="exit" aria-label="Close sketchbook">×</button>
  <div class="label">Semsem’s Sketchbook</div>
@@ -55,7 +55,7 @@ export function studio(){
  c.onpointerdown=e=>{
    if(active!==undefined)return
    c.setPointerCapture(e.pointerId);active=e.pointerId
-   strokes.push({color,points:[]});undo.disabled=false;input(e)
+   onInk();strokes.push({color,points:[]});undo.disabled=false;input(e)
  }
  c.onpointermove=input
  c.onlostpointercapture=e=>{if(active===e.pointerId)active=undefined}

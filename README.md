@@ -17,3 +17,9 @@ Use Node 24, npm ci and npm run dev. Run npm run build for type checking and pro
 Sky artwork created with OpenAI Image Generation. Instrumental generated with Sound. Amiri, Cinzel and Cormorant Garamond are bundled through Fontsource. Font licenses are included in public/.
 
 The pencil opens a sketchbook with seven animated SVG studies, a freehand canvas, undo, five inks and PNG export. Artwork is drawn locally in the browser. No artwork is uploaded.
+
+## The midnight edition
+
+The original nine paragraphs remain in letter.ts. The twenty-page letter and finale are in story.ts. The discovery prompts, thirty stars and thirty-one daily letters live in notes.ts. January follows Baghdad calendar days. Previously released dates stay open, including after January. The January calendar is independent of the twenty discoveries.
+
+The star map links to every discovery. The twenty badges unlock the finale, with progress kept locally per browser and origin. Replay preserves the collection. Drawings are exported by the visitor and not sent to a server.

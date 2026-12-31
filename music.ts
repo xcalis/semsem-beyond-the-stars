@@ -59,5 +59,5 @@ export function music(){
  mute.onclick=()=>{muted=!muted;if(!muted&&!+slider.value)slider.value='55';update()}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.hidden=true;sound.setAttribute('aria-expanded','false')}})
  void start()
- return start
+ return {start, finale(active:boolean){source?.playbackRate.setTargetAtTime(active ? .84 : 1,ctx.currentTime,.8)}}
 }

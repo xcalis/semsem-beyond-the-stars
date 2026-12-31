@@ -42,7 +42,7 @@ export function universe(){
        g.globalAlpha=Math.sin(p*1.96);g.strokeStyle=grad
        g.beginPath();g.moveTo(X,Y);g.lineTo(X+w*.14,Y-h*.077);g.stroke()
      }
-     if(scene===8||scene===10||ms-birth<4800&&scene===0){
+     if(scene===8||ms-birth<4800&&scene===0){
        for(let k=0;k<5;k++){
          const f=((ms-birth+450*k)%2400)/2400
          const X=w*[.17,.78,.45,.87,.27][k],Y=h*[.32,.18,.15,.54,.62][k]

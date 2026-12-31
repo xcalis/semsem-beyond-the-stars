@@ -1,3 +1,4 @@
+import {drawings} from './gallery'
 // Pen studies in a 240 × 180 sketchbook.
 const botanical=[
  'M118 174 C129 129 101 109 119 75',
@@ -50,7 +51,7 @@ const quill=[
  'M86 99 L101 68 M97 92 L116 48 M114 70 L129 39 M130 59 L146 30 M101 97 L135 83 M122 76 L166 51 M153 51 L184 33',
  'M46 165 Q128 137 114 157 Q107 171 159 150 Q181 143 207 149'
 ]
-const art={rose:botanical,moon,birds,butterfly,heart,flower,quill}
+export const art={...drawings,rose:botanical,moon,birds,butterfly,heart,flower,quill}
 export type Sketch=keyof typeof art
 export function sketch(name:Sketch,extra=''){
  return `<svg data-art="${name}" class="sketch ${extra}" aria-hidden="true" viewBox="0 0 240 180" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">`+

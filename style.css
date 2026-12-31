@@ -26,6 +26,7 @@ header{padding:max(18px,env(safe-area-inset-top)) max(var(--edge),env(safe-area-
 #sound,#map,#back,.cta,#mixer,dialog{background:var(--glass);border-radius:40px;border:1px solid #ffebcd59;backdrop-filter:blur(14px)}
 #sound{gap:3px;padding:0 17px;justify-content:center;font-size:10px;letter-spacing:.16em}
 #sound span{margin-left:9px}
+#motion{gap:6px;padding:0 14px;color:var(--gold);font:15px Amiri,serif;background:var(--glass);border:1px solid #ffebcd59;border-radius:40px;backdrop-filter:blur(14px)}
 #sound i{height:8px;width:1.5px;background:var(--gold);border-radius:4px}
 #sound i:nth-child(even){height:14px;animation-delay:-.38s!important}
 #sound i:nth-child(3){height:20px;animation-delay:-.6s!important}

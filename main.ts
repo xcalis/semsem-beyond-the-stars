@@ -108,6 +108,9 @@ function show(i:number){
  $('#date').hidden=!!i
  $('#date').innerHTML='<b>✧</b> 2027'
  $('#map').hidden=$('#calendar').hidden=$('#draw').hidden=false
+ const motionButton=$('#motion') as HTMLButtonElement
+ motionButton.hidden=i!==0
+ motionButton.onclick=()=>{if(scene===0)void enableRoomTilt()}
  counter()
  main.innerHTML='<section>'+(i?'<div class="label">'+names[i]+'</div>':'')+content()+'</section>'
  if(i===0){main.addEventListener('pointermove',roomParallax,{passive:true});initRoomDrag();startAmbience()}

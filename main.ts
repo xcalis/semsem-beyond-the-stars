@@ -301,6 +301,9 @@ main.onsubmit=e=>{
  else $('form [role=status]').textContent='جرّبي ٢٠٢٧'
 }
 $('#map').hidden=$('#back').hidden=true
+const preMotion=$('#motion') as HTMLButtonElement
+preMotion.hidden=false
+preMotion.onclick=()=>{void enableRoomTilt()}
 main.innerHTML='<section>'+title+ar('سمسم، هديّتچ تنفتح بنصّ الليل')+
  '<div id="clock" role="timer">'+['Hours','Minutes','Seconds'].map(u=>'<div><strong>––</strong><small>'+u+'</small></div>').join('<em>:</em>')+'</div><div id="zone">01 JAN 2027 · BAGHDAD</div><button class="listen" data-do="listen">♫ &nbsp; لمسي الشاشة للموسيقى</button></section>'
 document.body.insertAdjacentHTML('beforeend',sketch('rose','flora left')+sketch('flower','flora right'))

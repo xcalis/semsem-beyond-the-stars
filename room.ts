@@ -7,4 +7,4 @@ export const roomMarkup=()=>`<div class="roomIntro" lang="ar" dir="rtl"><span cl
 <button class="roomHotspot mirrorSpot" data-do="mirror" aria-label="المرآة">✧<span>المرآة</span></button>
 <button class="roomHotspot kittenSpot" data-do="kitten" aria-label="القطة">♡<span>القطة</span></button>
 <button class="roomHotspot rainSpot" data-do="rain" aria-label="المطر">☂<span>صوت المطر</span></button>
-</div></div><div class="roomActions"><button class="cta" data-do="letter">افتحي رسالتي <span>⟶</span></button><button class="roomSound" data-do="birds">♫ شغّلي صوت الغرفة</button><button class="roomSound" data-do="tilt">↻ حرّكي التلفون</button></div>`
+</div><div class="drawMagic" aria-hidden="true"><span class="drawSheet"></span><span class="drawStroke strokeOne"></span><span class="drawStroke strokeTwo"></span><span class="drawPen">✎</span></div></div><div class="roomActions"><button class="cta" data-do="letter">افتحي رسالتي <span>⟶</span></button><button class="roomSound" data-do="birds">♫ شغّلي صوت الغرفة</button><button class="roomSound" data-do="tilt">↻ حرّكي التلفون</button></div>`

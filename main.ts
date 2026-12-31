@@ -110,7 +110,7 @@ function show(i:number){
  $('#map').hidden=$('#calendar').hidden=$('#draw').hidden=false
  counter()
  main.innerHTML='<section>'+(i?'<div class="label">'+names[i]+'</div>':'')+content()+'</section>'
- if(i===0){main.addEventListener('pointermove',roomParallax,{passive:true});startAmbience()}
+ if(i===0){main.addEventListener('pointermove',roomParallax,{passive:true});initRoomDrag();startAmbience()}
  $('footer').innerHTML=names.map((name,j)=>`<i class="${i===j?'active':''}"></i>`).join('')+'<span class="sr">'+names[i]+'</span>'
  draw(main)
  if(i===10)animateMemory($('.memory'))
@@ -131,13 +131,15 @@ function show(i:number){
  }
  main.scrollTop=0;main.focus({preventScroll:true})
 }
-function roomParallax(e:PointerEvent){if(scene!==0)return;const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*7;document.documentElement.style.setProperty('--room-x',x.toFixed(1)+'px');document.documentElement.style.setProperty('--room-y',y.toFixed(1)+'px')}
+let roomDragX=0,roomDragY=0
+function roomParallax(e:PointerEvent){if(scene!==0)return;const x=(e.clientX/innerWidth-.5)*10+roomDragX,y=(e.clientY/innerHeight-.5)*7+roomDragY;document.documentElement.style.setProperty('--room-x',x.toFixed(1)+'px');document.documentElement.style.setProperty('--room-y',y.toFixed(1)+'px')}
+function initRoomDrag(){const stage=document.querySelector<HTMLElement>('.roomStage');if(!stage)return;let sx=0,sy=0;stage.onpointerdown=e=>{if((e.target as Element).closest('button'))return;sx=e.clientX;sy=e.clientY;stage.setPointerCapture(e.pointerId)};stage.onpointermove=e=>{if(!stage.hasPointerCapture(e.pointerId))return;roomDragX=Math.max(-16,Math.min(16,(e.clientX-sx)/3));roomDragY=Math.max(-11,Math.min(11,(e.clientY-sy)/3));roomParallax(e)};stage.onpointerup=e=>{if(stage.hasPointerCapture(e.pointerId))stage.releasePointerCapture(e.pointerId);roomDragX=roomDragY=0}}
 function startAmbience(){if(ambience.paused)void ambience.play().catch(()=>{})}
 let roomTilt=false
 function applyRoomTilt(beta:number,gamma:number){if(scene!==0)return;const x=Math.max(-1,Math.min(1,gamma/28)),y=Math.max(-1,Math.min(1,(beta-45)/28));document.documentElement.style.setProperty('--room-x',(x*16).toFixed(1)+'px');document.documentElement.style.setProperty('--room-y',(y*11).toFixed(1)+'px');document.documentElement.style.setProperty('--room-scale',(1.02+Math.abs(x+y)*.012).toFixed(3))}
 async function enableRoomTilt(){
  const api=window.DeviceOrientationEvent as typeof DeviceOrientationEvent & {requestPermission?:()=>Promise<string>}
- try{if(api?.requestPermission){const result=await api.requestPermission();if(result!=='granted')throw Error('denied')}window.addEventListener('deviceorientation',roomOrientation,{passive:true});roomTilt=true;const b=document.querySelector<HTMLButtonElement>('[data-do="tilt"]');if(b)b.textContent='✓ حركة الغرفة مفعّلة'}catch{const b=document.querySelector<HTMLButtonElement>('[data-do="tilt"]');if(b)b.textContent='اسحبي الغرفة بإصبعچ'}
+ try{if(!api)throw Error('missing');if(api?.requestPermission){const result=await api.requestPermission();if(result!=='granted')throw Error('denied')}window.addEventListener('deviceorientation',roomOrientation,{passive:true});window.addEventListener('deviceorientationabsolute',roomOrientation as EventListener,{passive:true});roomTilt=true;const b=document.querySelector<HTMLButtonElement>('[data-do="tilt"]');if(b)b.textContent='✓ حركة الغرفة مفعّلة'}catch{const b=document.querySelector<HTMLButtonElement>('[data-do="tilt"]');if(b)b.textContent='اسحبي الغرفة بإصبعچ'}
 }
 function roomOrientation(e:DeviceOrientationEvent){if(e.beta!=null&&e.gamma!=null)applyRoomTilt(e.beta,e.gamma)}
 function toggleRain(){rainMode=!rainMode;ambience.src=rainMode?'./rain.mp3':'./birds.mp3';ambience.currentTime=0;startAmbience();document.body.classList.toggle('rainy',rainMode);const b=document.querySelector<HTMLButtonElement>('[data-do="rain"]');if(b)b.setAttribute('aria-label',rainMode?'إيقاف المطر':'المطر')}

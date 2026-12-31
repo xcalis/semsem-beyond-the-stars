@@ -1,16 +1,16 @@
 import {art,sketch,draw,type Sketch} from './illustrations'
 type Stroke={color:string,points:[number,number][]}
 const strokes:Stroke[]=[]
-const colors=['#ffde9d','#f7f5ff','#f7a6c8','#b79af7','#77dedc']
+const colors=['#263d87','#673224','#c73867','#723897','#167068']
 let color=colors[0]
-const studies:Sketch[]=Array.from(new Set<Sketch>(["rose","butterfly","birds","heart","moon","flower","quill",...Object.keys(art) as Sketch[]]))
+const studies:Sketch[]=Array.from(new Set<Sketch>(["rose","butterfly","birds","heart","tulip","flower","quill",...Object.keys(art) as Sketch[]])).filter(n=>!(["planet","comet","moon"] as Sketch[]).includes(n))
 let study=0
 export function studio(onInk=()=>{}){
  const box=document.querySelector<HTMLDialogElement>('#studio')!
  box.innerHTML=`<button class="exit" aria-label="Close sketchbook">×</button>
  <div class="label">Semsem’s Sketchbook</div>
  <div id="paper"><canvas aria-label="Drawing surface" width="1080" height="1080"></canvas><div id="guide"></div></div>
- <div class="paints">${colors.map((c,i)=>`<button style="--paint:${c}" aria-label="${['Gold','White','Pink','Lavender','Turquoise'][i]}" aria-pressed="${c===color}"></button>`).join('')}</div>
+ <div class="paints">${colors.map((c,i)=>`<button style="--paint:${c}" aria-label="${['أزرق','بنّي','وردي','بنفسجي','أخضر'][i]}" aria-pressed="${c===color}"></button>`).join('')}</div>
  <div class="tools" lang="ar" dir="rtl"><button id="study">رسمة ثانية</button><button id="blank">إخفاء الرسم</button><button id="undo">تراجع</button><button id="save">حفظ</button></div>
  <div lang="ar" dir="rtl">هذا الدفتر إلچ… ارسمي بإصبعچ فوق الخطوط أو بحرّيتچ</div>`
  box.showModal()
@@ -63,10 +63,10 @@ export function studio(onInk=()=>{}){
    const out=document.createElement('canvas')
    out.width=out.height=1080
    const g=out.getContext('2d')!
-   g.fillStyle='#101435';g.fillRect(0,0,1080,1080)
+   g.fillStyle='#fff7ea';g.fillRect(0,0,1080,1080)
    if(!guide.hidden){
      g.save();g.translate(0,135);g.scale(4.5,4.5)
-     g.strokeStyle='#ffe1aa';g.globalAlpha=strokes.length ? .48 : 1;g.lineWidth=1.7
+     g.strokeStyle='#905038';g.globalAlpha=strokes.length ? .48 : 1;g.lineWidth=1.7
      guide.querySelectorAll('svg > path').forEach(p=>{
        g.save()
        if(p.hasAttribute('transform')){g.translate(240,0);g.scale(-1,1)}
@@ -75,7 +75,7 @@ export function studio(onInk=()=>{}){
      g.restore()
    }
    g.drawImage(c,0,0)
-   g.fillStyle='#ffde9d';g.font='30px Cinzel';g.textAlign='center';g.fillText('SEMSEM   ✦   2027',540,1030)
+   g.fillStyle='#9c5047';g.font='30px Cinzel';g.textAlign='center';g.fillText('SEMSEM   ✦   2027',540,1030)
    const a=document.createElement('a');a.download='Semsem-'+Date.now()+'.png';a.href=out.toDataURL();a.click()
  }
 }

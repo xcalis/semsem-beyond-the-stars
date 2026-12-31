@@ -1,12 +1,25 @@
 export function music(){
  const get=(s:string)=>document.querySelector<HTMLElement>(s)!
  const panel=get('#mixer'),sound=get('#sound'),play=get('#play'),mute=get('#mute'),slider=get('input') as HTMLInputElement
+ const ambient=new Audio('./birds.mp3')
+ ambient.loop=true
+ if(!window.AudioContext){
+   get('#sound').hidden=true
+   return {start:async()=>{},weather:(_:boolean)=>{},finale:(_:boolean)=>{}}
+ }
  const ctx=new AudioContext(),gain=ctx.createGain()
  gain.gain.value=0
  gain.connect(ctx.destination)
  let source:AudioBufferSourceNode|undefined,muted=false,wanted=true,loading=false
  let timer=0
+ function ambience(){
+   const volume=Number(slider.value)/100
+   ambient.volume=volume*.42
+   if(!wanted||muted||!volume||document.hidden){ambient.pause();return}
+   if(ambient.paused&&ctx.state==='running')void ambient.play().catch(()=>{})
+ }
  function update(){
+   ambience()
    const on=!!source&&wanted&&ctx.state==='running'
    play.textContent=on?'Pause':'Play'
    mute.textContent=muted?'Unmute':'Mute'
@@ -19,6 +32,7 @@ export function music(){
    clearTimeout(timer)
    wanted=true
    void ctx.resume().catch(update)
+   ambience()
    if(!source&&!loading){
      loading=true
      try{
@@ -43,6 +57,7 @@ export function music(){
    if(!t.closest('#mixer,#sound')){
      panel.hidden=true
      sound.setAttribute('aria-expanded','false')
+     if(wanted)ambience()
      if(wanted&&(!source||ctx.state!=='running'))void start()
    }
  })
@@ -59,5 +74,6 @@ export function music(){
  mute.onclick=()=>{muted=!muted;if(!muted&&!+slider.value)slider.value='55';update()}
  document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.hidden=true;sound.setAttribute('aria-expanded','false')}})
  void start()
- return {start, finale(active:boolean){source?.playbackRate.setTargetAtTime(active ? .84 : 1,ctx.currentTime,.8)}}
+ document.addEventListener("visibilitychange",ambience)
+ return {start, weather(rain:boolean){ambient.src=rain?"./rain.mp3":"./birds.mp3";ambience()}, finale(active:boolean){source?.playbackRate.setTargetAtTime(active ? .84 : 1,ctx.currentTime,.8)}}
 }

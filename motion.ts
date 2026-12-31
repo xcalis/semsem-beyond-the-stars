@@ -19,126 +19,110 @@ export function matrix([x,y,z,w]:Q){
 }
 const clamp=(v:number)=>Math.max(-1,Math.min(1,v))
 const get=(q:string)=>document.querySelector<HTMLElement>(q)!
-export function motion(){
- const dome=get('#dome') as HTMLDialogElement,entry=get('#motion') as HTMLButtonElement
- const status=get('#skyStatus'),toggle=get('#sensor') as HTMLButtonElement
- const sky=get('#sky'),surface=get('#sphere')
+export function roomMotion(stage:HTMLElement){
+ const surface=get('#atelier'),entry=get('#motion'),panel=get('#tour')
+ const status=get('#signal'),sensor=get('#sensor')
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- let origin:Q|null=null,goal=identity,current=identity
- let automatic=true,sensor=false,started=false,timeout=0,version=0,last=0
- let yaw=0,pitch=0,x=0,y=0,dragX=0,dragY=0,sx=0,sy=0,roll=0
- let tracking:number|undefined
- function calibration(){
-   origin=null;goal=current=identity;yaw=pitch=dragX=dragY=x=y=0
+ let inTour=false,enabled=false,version=0,timer=0,source=''
+ let origin:Q|undefined,tiltX=0,tiltY=0,panX=0,panY=0,zoom=1
+ let viewX=0,viewY=0,viewScale=1,raf=0
+ function paint(){
+   const k=reduced.matches?1:.24
+   const boundsX=Math.max(0,(stage.offsetWidth*zoom-surface.clientWidth)/2)
+   const boundsY=Math.max(0,(stage.offsetHeight*zoom-surface.clientHeight)/2)
+   const x=clamp(tiltX+panX)*boundsX,y=clamp(tiltY+panY)*boundsY
+   viewScale+=(zoom-viewScale)*k
+   viewX+=(x-viewX)*k;viewY+=(y-viewY)*k
+   stage.style.transform='translate3d('+viewX.toFixed(2)+'px,'+viewY.toFixed(2)+'px,0) scale('+viewScale.toFixed(5)+')'
+   raf=(Math.abs(viewScale-zoom)>.0001||Math.abs(viewX-x)+Math.abs(viewY-y)>.05)?requestAnimationFrame(paint):0
  }
- function update(){
-   entry.classList.toggle('live',started)
-   toggle.textContent=sensor?'إيقاف الميلان':'تفعيل الميلان'
-   toggle.setAttribute('aria-pressed',String(sensor))
-   entry.title=started?'السما تتحرّك وياچ':'حرّكي السما'
+ function move(){if(!raf)raf=requestAnimationFrame(paint)}
+ function center(){
+   origin=undefined;tiltX=tiltY=panX=panY=0;move()
  }
- function orientation(e:DeviceOrientationEvent){
-   if((!sensor&&!automatic)||(reduced.matches&&!sensor)||e.beta==null||e.gamma==null||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return
-   const angle=screen.orientation?.angle??window.orientation??0
-   const q=mul(mul(axis(2,(e.alpha??0)*rad),axis(0,e.beta*rad)),mul(axis(1,e.gamma*rad),axis(2,-angle*rad)))
+ function reading(e:DeviceOrientationEvent){
+   if(!enabled||document.hidden||e.beta==null||e.gamma==null||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return
+   if(source&&source!==e.type)return
+   const rotation=screen.orientation?.angle??window.orientation??0
+   const q=mul(mul(axis(2,(e.alpha||0)*rad),axis(0,e.beta*rad)),mul(axis(1,e.gamma*rad),axis(2,-rotation*rad)))
    if(!origin)origin=inverse(q)
-   goal=mul(origin,q)
-   if(!started){
-     sensor=true;started=true;clearTimeout(timeout);update()
-     status.textContent='لفّي التلفون ببطء… السما تتحرّك وياچ'
+   if(!source){
+     source=e.type;clearTimeout(timer)
+     sensor.setAttribute('aria-pressed','true')
+     sensor.textContent='ثبّتي الغرفة'
+     status.textContent='الميلان شغّال · لفّي التلفون أو اسحبي بإصبعچ'
    }
+   const m=matrix(mul(origin,q))
+   tiltX=Math.tanh((-m[2]+m[3]*.4)*3.1);tiltY=Math.tanh(-m[5]*3.2)
+   move()
  }
- function stop(text:string){
-   automatic=false;version++;clearTimeout(timeout)
-   window.removeEventListener('deviceorientation',orientation)
-   started=sensor=false;status.textContent=text;calibration();update()
+ const events=['deviceorientation','deviceorientationabsolute']
+ function stop(message:string){
+   version++;clearTimeout(timer)
+   for(const event of events)window.removeEventListener(event,reading as EventListener)
+   enabled=false;source='';sensor.textContent='تفعيل الميلان'
+   sensor.setAttribute('aria-pressed','false');status.textContent=message
+   center()
  }
  async function enable(){
-   const turn=++version
-   const fallback='الميلان مو متاح هسّه، اسحبي السما بإصبعچ'
+   const attempt=++version
    const api=window.DeviceOrientationEvent as typeof DeviceOrientationEvent & {requestPermission?:()=>Promise<string>}
+   const fallback='ما وصلني ميلان من الجهاز · اسحبي الغرفة بإصبعچ'
    if(!api||!window.isSecureContext){stop(fallback);return}
-   status.textContent='ثبّتي التلفون لحظة، وبعدين حرّكيه'
+   status.textContent='ثبّتي التلفون لحظة… وتگدرين تسحبين هسّه'
    try{
-     if(api.requestPermission){
-       const choice=await api.requestPermission()
-       if(turn!==version)return
-       if(choice!=='granted'){stop('تگدرين تحرّكين السما بالسحب بدون إذن الحركة');return}
-     }
-     if(turn!==version)return
-     calibration();sensor=true;update()
-     window.addEventListener('deviceorientation',orientation,{passive:true})
-     timeout=window.setTimeout(()=>{if(!started&&turn===version)stop(fallback)},3500)
-   }catch{if(turn===version)stop(fallback)}
+     const permission=api.requestPermission?await api.requestPermission():'granted'
+     if(attempt!==version)return
+     if(permission!=='granted'){stop('إذن الحركة مغلق · اسحبي الغرفة بإصبعچ');return}
+     enabled=true;sensor.textContent='إيقاف الميلان'
+     for(const event of events)window.addEventListener(event,reading as EventListener,{passive:true})
+     timer=window.setTimeout(()=>{if(attempt===version&&!source)stop(fallback)},3000)
+   }catch{if(attempt===version)stop(fallback)}
  }
- entry.onclick=()=>{
-   dome.showModal()
-   calibration()
-   if(!sensor&&!reduced.matches&&automatic)void enable()
-   else if(!sensor)status.textContent='اسحبي السما أو فعّلي الميلان'
+ function tour(open:boolean){
+   inTour=open
+   document.body.classList.toggle('touring',open)
+   panel.hidden=!open
+   get('main').inert=open
+   const text=open?'رجوع':'حرّكي الغرفة'
+   entry.setAttribute('aria-pressed',String(open));entry.setAttribute('aria-label',text)
+   entry.querySelector('span')!.textContent=text
+   zoom=open?1.48:1
+   stop('')
+   if(open)void enable()
  }
- toggle.onclick=()=>{if(sensor)stop('اسحبي السما بإصبعچ');else void enable()}
- get('#centerSky').onclick=calibration
- get('#exitSky').onclick=()=>dome.close()
- dome.onclose=()=>{tracking=undefined;calibration()}
- window.addEventListener('orientationchange',calibration)
- screen.orientation?.addEventListener('change',calibration)
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)calibration()})
- reduced.addEventListener('change',()=>{if(reduced.matches)stop('اسحبي السما بإصبعچ')})
- surface.onpointerdown=e=>{
-   if(tracking!==undefined)return
-   surface.setPointerCapture(e.pointerId);tracking=e.pointerId;x=e.clientX;y=e.clientY
- }
- surface.onpointermove=e=>{
-   if(e.pointerId!==tracking)return
-   const speed=1.7/Math.max(270,Math.min(innerHeight,innerWidth))
-   yaw+=(e.clientX-x)*speed;pitch=clamp(pitch/1.45+(e.clientY-y)*speed/1.45)*1.45
-   x=e.clientX;y=e.clientY
- }
- surface.onlostpointercapture=()=>{tracking=undefined}
- dome.addEventListener('keydown',e=>{
-   if(e.key.startsWith('Arrow'))e.preventDefault()
-   if(e.key==='ArrowLeft')yaw-=.13
-   if(e.key==='ArrowRight')yaw+=.13
-   if(e.key==='ArrowUp')pitch-=.13
-   if(e.key==='ArrowDown')pitch+=.13
+ entry.onclick=()=>tour(!inTour)
+ get('#center').onclick=center
+ sensor.onclick=()=>{if(enabled)stop('الميلان متوقّف · اسحبي الغرفة بإصبعچ');else void enable()}
+ let pointer:number|undefined,sx=0,sy=0,startX=0,startY=0,moved=false
+ surface.addEventListener('pointerdown',e=>{
+   if(pointer!=null||e.button!==0)return
+   pointer=e.pointerId;sx=e.clientX;sy=e.clientY;startX=panX;startY=panY;moved=false
  })
- const main=get('main')
- main.style.touchAction='pan-y pinch-zoom'
- let startX=0,startY=0
- main.addEventListener('pointerdown',e=>{startX=e.clientX;startY=e.clientY})
- main.addEventListener('pointermove',e=>{
-   if(started||reduced.matches||dome.open||(e.target as Element).closest('button,input,nav'))return
-   dragX=clamp(e.pointerType==='mouse'?e.clientX/innerWidth*2-1:(e.clientX-startX)/150)
-   dragY=clamp(e.pointerType==='mouse'?e.clientY/innerHeight*2-1:(e.clientY-startY)/180)
+ surface.addEventListener('pointermove',e=>{
+   if(pointer!==e.pointerId)return
+   const dx=e.clientX-sx,dy=e.clientY-sy
+   if(!moved&&Math.hypot(dx,dy)<6)return
+   if(!moved){moved=true;surface.setPointerCapture(pointer)}
+   panX=clamp(startX+dx/Math.max(35,(stage.offsetWidth*zoom-surface.clientWidth)/2))
+   panY=clamp(startY+dy/Math.max(35,(stage.offsetHeight*zoom-surface.clientHeight)/2))
+   move()
  })
- function release(){dragX=dragY=0}
- for(const ev of ['pointercancel','pointerleave','pointerup'])main.addEventListener(ev,release)
- if(!reduced.matches&&window.isSecureContext&&'DeviceOrientationEvent' in window){
-   window.addEventListener('deviceorientation',orientation,{passive:true})
- }
- function step(ms:number){
-   const k=1-Math.exp(-Math.min(ms-last,90)/90)
-   last=ms
-   const sign=goal.reduce((sum,v,i)=>sum+v*current[i],0)<0?-1:1
-   const mix=current.map((v,i)=>v+(goal[i]*sign-v)*k)
-   const len=Math.hypot(...mix)
-   current=mix.map(v=>v/len) as Q
-   const m=matrix(inverse(current))
-   const dx=started?Math.tanh(-m[2]*2.7):clamp(dragX+(reduced.matches?0:.32*Math.sin(ms*.00024)))
-   const dy=started?Math.tanh(m[5]*2.7):clamp(dragY+(reduced.matches?0:.21*Math.sin(ms*.00032)))
-   sx+=(dx-sx)*k;sy+=(dy-sy)*k;roll+=((started?-m[3]*4:dragX*.9)-roll)*k
-   if(!dome.open){
-     const amount=Math.max(Math.abs(sx),Math.abs(sy),Math.abs(roll)*.3)
-     sky.style.translate=sx*3+'% '+sy*3+'%'
-     sky.style.scale=String(1.055+amount*.06)
-     sky.style.rotate=roll*.52+'deg'
-     main.style.setProperty('--mx',sx.toFixed(3))
-     main.style.setProperty('--my',sy.toFixed(3))
-   }
-   const camera=mul(axis(1,-yaw),mul(axis(0,-pitch),current))
-   return {view:matrix(inverse(camera)),x:sx,y:sy,roll,live:started,open:dome.open}
- }
- update()
- return step
+ const release=(e:PointerEvent)=>{if(pointer===e.pointerId)pointer=undefined}
+ window.addEventListener('pointerup',release)
+ window.addEventListener('pointercancel',release)
+ surface.addEventListener('click',e=>{if(moved&&e.detail){e.preventDefault();e.stopImmediatePropagation()}},true)
+ window.addEventListener('keydown',e=>{
+   if(!inTour||document.querySelector('dialog[open]'))return
+   if(e.key==='Escape'){tour(false);return}
+   if(e.key==='ArrowLeft')panX=clamp(panX+.35)
+   if(e.key==='ArrowRight')panX=clamp(panX-.35)
+   if(e.key==='ArrowUp')panY=clamp(panY+.35)
+   if(e.key==='ArrowDown')panY=clamp(panY-.35)
+   move()
+ })
+ window.addEventListener('resize',center)
+ screen.orientation?.addEventListener('change',center)
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)center()})
+ return ()=>{if(inTour)tour(false);else center()}
 }

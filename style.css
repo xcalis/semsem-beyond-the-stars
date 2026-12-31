@@ -1,18 +1,6 @@
 *{box-sizing:border-box}
 :root{color:#fff7eb;background:#070c24;font-family:Cinzel,Georgia,serif;--gold:#ffe1aa;--edge:max(20px,4vw);--glass:#101437a8}
 body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;text-align:center;overflow:hidden}
-#sky,canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-#sky{background:linear-gradient(#02072255,transparent 20%,#0905241c 74%,#02092265),url('/sky.webp') center/cover;transition:transform 2s,opacity 1.6s,filter 2s}
-#sky{background:linear-gradient(180deg,#ffe9cf38,#fff5df18),url('/room.webp') center/cover}
-#sky:after{background:linear-gradient(180deg,#f9d9bd22,#734e3755)}
-#sky:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 47%,#06082885,transparent 60%)}
-[data-scene] #sky{transform:scale(1.05)}
-:is([data-scene="1"],[data-scene="5"],[data-scene="6"]) #sky{transform:scale(1.8);opacity:.28;filter:hue-rotate(30deg)}
-:is([data-scene="2"],[data-scene="3"],[data-scene="4"],[data-scene="7"],[data-scene="9"]) #sky{opacity:.57;transform:scale(1.17)}
-[data-scene="11"] #sky{filter:hue-rotate(38deg);opacity:.65}
-.roomDetail{display:block;width:min(86vw,560px);max-height:42vh;object-fit:cover;margin:0 auto 12px;border-radius:18px;border:1px solid #ffe8ce99;box-shadow:0 14px 40px #210f2b66}
-body.rainy:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(105deg,transparent 0 18px,#ffffff2b 19px,#ffffff2b 21px,transparent 22px 38px);animation:rainfall .8s linear infinite}
-@keyframes rainfall{to{background-position:0 38px}}
 button,input{font:inherit;color:inherit;touch-action:manipulation}
 button{background:none;border:0;cursor:pointer;min-width:44px;min-height:44px;padding:0;transition:background .3s,color .3s,scale .3s}
 button:hover:not(:disabled){color:var(--gold);scale:1.045}
@@ -64,10 +52,10 @@ footer .active{width:9px;height:9px;background:var(--gold);box-shadow:0 0 12px #
 .cta span{font:24px Georgia}
 .label{color:var(--gold);margin-bottom:4vh;letter-spacing:.35em}
 .label:before,.label:after{content:'✦';margin:0 13px}
-.portal,.world{position:relative;width:min(59vw,37vh);aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);box-shadow:0 0 44px #b383ee,inset 0 0 50px #ffc97b88;margin:5vh auto;background:radial-gradient(#020622,#452e994d);font-size:70px;color:var(--gold)}
+.portal{position:relative;width:min(59vw,37vh);aspect-ratio:1;border-radius:50%;border:1px solid var(--gold);box-shadow:0 0 44px #b383ee,inset 0 0 50px #ffc97b88;margin:5vh auto;background:radial-gradient(#020622,#452e994d);font-size:70px;color:var(--gold)}
 .portal:before,.portal:after{content:'';position:absolute;inset:-7%;border-radius:50%;border:1px dashed #ffe1afab;animation:rotate 65s linear infinite}
 .portal:after{inset:5%;animation-direction:reverse;border:2px dotted #cea0ff}
-.world{width:min(34vw,20vh);background:radial-gradient(circle at 80% 18%,transparent,#03031d 74%),url('/sky.webp') center/cover;animation:float 6s infinite;box-shadow:4px -5px 28px #bea4ff}
+
 .name{display:inline-block;font-size:min(29vw,17vh);position:relative;line-height:1.5}
 .hiddenStar{position:absolute;right:-28px;top:10%;font-size:28px;color:var(--gold);animation:pulse 1.2s infinite alternate}
 blockquote{font:italic 500 clamp(26px,4.4vh,44px)/1.25 'Cormorant Garamond',Georgia,serif;max-width:645px;margin:18px auto;text-wrap:balance}

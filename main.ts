@@ -30,7 +30,7 @@ const moon=`<svg class="moon" aria-hidden="true" viewBox="-90 -67 180 134">
 <g fill="url(#gold)"><path d="M4-32a33 33 0 1 0 25 49A29 29 0 0 1 4-32"/>
 <path d="M14-26Q15-10 27-9Q15-8 14 7Q13-8 1-9Q13-10 14-26M-52-29l1 6 5 1-5 1-1 6-1-6-5-1 5-1M55 9l1 6 5 1-5 1-1 6-1-6-5-1 5-1"/>
 <circle cx="62" cy="-31" r="2.8"/><circle cy="-47" r="2"/><circle cx="-39" cy="31" r="2"/></g></svg>`
-const title=moon+'<h1>SEMSEM</h1><div class="subtitle">Beyond the Stars</div>'
+const title='<h1>SEMSEM</h1><div class="subtitle">غرفة سمسم</div>'
 const ar=(s:string)=>'<p lang="ar" dir="rtl">'+s+'</p>'
 const button=(label:string,action='next')=>`<button class="cta" data-do="${action}">${label} <span>⟶</span></button>`
 const quote=(s:string)=>'<blockquote>“'+s+'”</blockquote>'

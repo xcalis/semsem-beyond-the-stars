@@ -133,6 +133,13 @@ function show(i:number){
 }
 function roomParallax(e:PointerEvent){if(scene!==0)return;const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*7;document.documentElement.style.setProperty('--room-x',x.toFixed(1)+'px');document.documentElement.style.setProperty('--room-y',y.toFixed(1)+'px')}
 function startAmbience(){if(ambience.paused)void ambience.play().catch(()=>{})}
+let roomTilt=false
+function applyRoomTilt(beta:number,gamma:number){if(scene!==0)return;const x=Math.max(-1,Math.min(1,gamma/28)),y=Math.max(-1,Math.min(1,(beta-45)/28));document.documentElement.style.setProperty('--room-x',(x*16).toFixed(1)+'px');document.documentElement.style.setProperty('--room-y',(y*11).toFixed(1)+'px');document.documentElement.style.setProperty('--room-scale',(1.02+Math.abs(x+y)*.012).toFixed(3))}
+async function enableRoomTilt(){
+ const api=window.DeviceOrientationEvent as typeof DeviceOrientationEvent & {requestPermission?:()=>Promise<string>}
+ try{if(api?.requestPermission){const result=await api.requestPermission();if(result!=='granted')throw Error('denied')}window.addEventListener('deviceorientation',roomOrientation,{passive:true});roomTilt=true;const b=document.querySelector<HTMLButtonElement>('[data-do="tilt"]');if(b)b.textContent='✓ حركة الغرفة مفعّلة'}catch{const b=document.querySelector<HTMLButtonElement>('[data-do="tilt"]');if(b)b.textContent='اسحبي الغرفة بإصبعچ'}
+}
+function roomOrientation(e:DeviceOrientationEvent){if(e.beta!=null&&e.gamma!=null)applyRoomTilt(e.beta,e.gamma)}
 function toggleRain(){rainMode=!rainMode;ambience.src=rainMode?'./rain.mp3':'./birds.mp3';ambience.currentTime=0;startAmbience();document.body.classList.toggle('rainy',rainMode);const b=document.querySelector<HTMLButtonElement>('[data-do="rain"]');if(b)b.setAttribute('aria-label',rainMode?'إيقاف المطر':'المطر')}
 function roomPop(title:string,text:string,img=''){pop((img?'<img class="roomDetail" src="'+img+'">':'')+titleAr(title)+ar(text)+little('رجوع للغرفة','room'),'room')}
 function pop(s:string,kind=''){
@@ -265,6 +272,7 @@ document.addEventListener('click',e=>{
  if(a==='kitten')roomPop('القطة الفضولية','حتى القطة تعرف: كل ما تفتحين باب جديد، أكو شي حلو ينتظرچ. لا تستعجلين… الغرفة كلها إلچ.','')
  if(a==='rain')toggleRain()
  if(a==='birds')startAmbience()
+ if(a==='tilt')enableRoomTilt()
  if(a==='stars')room()
  if(a==='reward'&&seen.size===30)reveal(18)
  if(a==='studio')openStudio()

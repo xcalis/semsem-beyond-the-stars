@@ -7,7 +7,7 @@ body[data-scene="0"] canvas{display:none}
 .roomIntro p{font-size:clamp(19px,2.6vh,28px);margin:.1em auto;color:#fff8ee}
 .roomStage{position:relative;width:min(94vw,900px);height:min(52vh,520px);margin:0 auto;border:1px solid #fff1dc99;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px #3d243c70;background:url('/wide.webp') center/cover;isolation:isolate}
 .roomStage:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent 24%,#4b2f3d33 100%);pointer-events:none}
-.roomObjects{position:absolute;inset:0;transform:translate(var(--room-x,0),var(--room-y,0)) scale(1.015);transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.roomObjects{position:absolute;inset:0;transform:translate(var(--room-x,0),var(--room-y,0)) scale(var(--room-scale,1.015));transition:transform .28s cubic-bezier(.22,.61,.36,1)}
 .roomHotspot{position:absolute;display:grid;place-items:center;gap:1px;width:clamp(48px,7vw,76px);height:clamp(48px,7vw,76px);border:1px solid #fff5ddaa;border-radius:50%;background:#6a405a66;color:#fff9e9;text-shadow:0 2px 8px #4a283b;font-size:clamp(24px,4vw,39px);backdrop-filter:blur(2px);animation:roomFloat 3.8s ease-in-out infinite}
 .roomHotspot span{font:11px Amiri,serif;white-space:nowrap;position:absolute;top:100%;margin-top:3px;color:#fff7ea}
 .roomHotspot:nth-child(even){animation-delay:-1.3s}.roomHotspot:hover{background:#c47b9d99;transform:scale(1.1)}

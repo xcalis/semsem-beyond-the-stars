@@ -26,4 +26,6 @@ body[data-scene="0"] canvas{display:none}
 @keyframes dustDrift{0%{translate:0 14px;opacity:0}18%{opacity:1}80%{opacity:.6}100%{translate:14px -18px;opacity:0}}
 @keyframes inkDraw{0%,12%{clip-path:inset(0 100% 0 0)}48%,78%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
 @keyframes penSketch{0%,12%{translate:0 15px}48%{translate:-10px 0}78%{translate:18px 17px}100%{translate:0 15px}}
+body.roomTiltOn:not([data-scene]) #sky{animation:roomPreview 5s ease-in-out infinite alternate}
+@keyframes roomPreview{from{transform:translate(-7px,-3px) scale(1.025)}to{transform:translate(7px,4px) scale(1.045)}}
 @media(max-width:620px){.roomStage{height:min(52vh,470px);background-image:url('/room.webp');background-position:center top}.roomIntro{margin-top:-1vh}.roomIntro h2{font-size:35px}.roomIntro p{font-size:20px}.roomHotspot span{font-size:10px}.roomObjects{transform:scale(1.02)}}

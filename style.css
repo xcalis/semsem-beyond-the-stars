@@ -8,6 +8,9 @@ body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto mi
 :is([data-scene="1"],[data-scene="5"],[data-scene="6"]) #sky{transform:scale(1.8);opacity:.28;filter:hue-rotate(30deg)}
 :is([data-scene="2"],[data-scene="3"],[data-scene="4"],[data-scene="7"],[data-scene="9"]) #sky{opacity:.57;transform:scale(1.17)}
 [data-scene="11"] #sky{filter:hue-rotate(38deg);opacity:.65}
+.roomDetail{display:block;width:min(86vw,560px);max-height:42vh;object-fit:cover;margin:0 auto 12px;border-radius:18px;border:1px solid #ffe8ce99;box-shadow:0 14px 40px #210f2b66}
+body.rainy:after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(105deg,transparent 0 18px,#ffffff2b 19px,#ffffff2b 21px,transparent 22px 38px);animation:rainfall .8s linear infinite}
+@keyframes rainfall{to{background-position:0 38px}}
 button,input{font:inherit;color:inherit;touch-action:manipulation}
 button{background:none;border:0;cursor:pointer;min-width:44px;min-height:44px;padding:0;transition:background .3s,color .3s,scale .3s}
 button:hover:not(:disabled){color:var(--gold);scale:1.045}

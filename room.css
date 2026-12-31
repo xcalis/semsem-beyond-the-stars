@@ -1,0 +1,17 @@
+body[data-scene="0"] #sky{background:linear-gradient(180deg,#ffe9cf38,#fff5df18),url('/room.webp') center/cover;opacity:1;filter:none;transform:scale(1.025)}
+body[data-scene="0"] #sky:after{background:linear-gradient(180deg,#f9d9bd22,#734e3755)}
+body[data-scene="0"] canvas{display:none}
+.roomIntro{position:relative;z-index:2;margin:0 auto 1vh;max-width:580px;text-shadow:0 2px 14px #533b32aa}
+.roomKicker{display:inline-block;padding:5px 14px;border:1px solid #fff4dfaa;border-radius:999px;background:#6f4e4780;font:11px Arial,sans-serif;letter-spacing:.2em}
+.roomIntro h2{font-family:Amiri,serif;font-size:clamp(34px,6vh,60px);margin:.25em 0 0;letter-spacing:0}
+.roomIntro p{font-size:clamp(19px,2.6vh,28px);margin:.1em auto;color:#fff8ee}
+.roomStage{position:relative;width:min(94vw,900px);height:min(52vh,520px);margin:0 auto;border:1px solid #fff1dc99;border-radius:28px;overflow:hidden;box-shadow:0 18px 50px #3d243c70;background:url('/wide.webp') center/cover;isolation:isolate}
+.roomStage:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 40%,transparent 24%,#4b2f3d33 100%);pointer-events:none}
+.roomObjects{position:absolute;inset:0;transform:translate(var(--room-x,0),var(--room-y,0)) scale(1.015);transition:transform .8s cubic-bezier(.22,.61,.36,1)}
+.roomHotspot{position:absolute;display:grid;place-items:center;gap:1px;width:clamp(48px,7vw,76px);height:clamp(48px,7vw,76px);border:1px solid #fff5ddaa;border-radius:50%;background:#6a405a66;color:#fff9e9;text-shadow:0 2px 8px #4a283b;font-size:clamp(24px,4vw,39px);backdrop-filter:blur(2px);animation:roomFloat 3.8s ease-in-out infinite}
+.roomHotspot span{font:11px Amiri,serif;white-space:nowrap;position:absolute;top:100%;margin-top:3px;color:#fff7ea}
+.roomHotspot:nth-child(even){animation-delay:-1.3s}.roomHotspot:hover{background:#c47b9d99;transform:scale(1.1)}
+.calendarSpot{left:8%;top:9%}.gardenSpot{left:48%;top:10%}.houseSpot{left:13%;top:39%}.sketchSpot{left:47%;top:55%}.letterSpot{left:18%;top:72%}.mirrorSpot{right:8%;top:10%}.kittenSpot{right:15%;bottom:7%}.rainSpot{right:41%;bottom:7%}
+.roomActions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px}.roomActions .cta{margin:0}.roomSound{padding:9px 17px;border-radius:30px;background:#6a405a99;border:1px solid #fff0d899;font:16px Amiri,serif}
+@keyframes roomFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media(max-width:620px){.roomStage{height:min(52vh,470px);background-image:url('/room.webp');background-position:center top}.roomIntro{margin-top:-1vh}.roomIntro h2{font-size:35px}.roomIntro p{font-size:20px}.roomHotspot span{font-size:10px}.roomObjects{transform:scale(1.02)}}

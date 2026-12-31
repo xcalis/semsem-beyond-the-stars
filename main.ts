@@ -13,11 +13,15 @@ import './art.css'
 import './experience.css'
 import {music} from './music'
 import {universe} from './universe'
+import {roomMarkup} from './room'
+import './room.css'
 
 const $=(q:string)=>document.querySelector<HTMLElement>(q)!
 const main=$('main'), modal=$('dialog') as HTMLDialogElement
 const fly=universe()
 const soundtrack=music()
+const ambience=new Audio('./birds.mp3'); ambience.loop=true; ambience.volume=.24
+let rainMode=false
 const moon=`<svg class="moon" aria-hidden="true" viewBox="-90 -67 180 134">
 <defs><linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fff8dd"/><stop offset=".55" stop-color="#efbd70"/><stop offset="1" stop-color="#ffeab9"/></linearGradient></defs>
 <g fill="none" stroke="url(#gold)" stroke-width=".7">
@@ -79,7 +83,7 @@ function picture(name:Sketch,n:number){
 }
 function content(){
  switch(scene){
- case 0:return title+ar('كل عام وإنتِ بخير يا سمسم')+button('Begin journey')+little('✉ رسائل يناير','calendar')
+ case 0:return roomMarkup()
  case 1:return '<button class="portal" data-do="next" aria-label="Enter portal">✧</button>'+ar('لمسي النجمة وادخلي لعالمچ')+links(6,7)
  case 2:return picture('butterfly',3)+'<div class="name" lang="ar">سمسم<button class="hiddenStar" data-do="item0" aria-label="Golden star">✦</button></div>'+quote(letter[0])+button('A letter for you')+links(16,17)
  case 3:return picture('quill',15)+'<button class="envelope" aria-label="Open letter" data-do="open"><span>✧</span></button>'+ar('إلچ وحدچ… افتحي الختم')+links(4)
@@ -106,6 +110,7 @@ function show(i:number){
  $('#map').hidden=$('#calendar').hidden=$('#draw').hidden=false
  counter()
  main.innerHTML='<section>'+(i?'<div class="label">'+names[i]+'</div>':'')+content()+'</section>'
+ if(i===0){main.addEventListener('pointermove',roomParallax,{passive:true});startAmbience()}
  $('footer').innerHTML=names.map((name,j)=>`<i class="${i===j?'active':''}"></i>`).join('')+'<span class="sr">'+names[i]+'</span>'
  draw(main)
  if(i===10)animateMemory($('.memory'))
@@ -126,6 +131,10 @@ function show(i:number){
  }
  main.scrollTop=0;main.focus({preventScroll:true})
 }
+function roomParallax(e:PointerEvent){if(scene!==0)return;const x=(e.clientX/innerWidth-.5)*10,y=(e.clientY/innerHeight-.5)*7;document.documentElement.style.setProperty('--room-x',x.toFixed(1)+'px');document.documentElement.style.setProperty('--room-y',y.toFixed(1)+'px')}
+function startAmbience(){if(ambience.paused)void ambience.play().catch(()=>{})}
+function toggleRain(){rainMode=!rainMode;ambience.src=rainMode?'./rain.mp3':'./birds.mp3';ambience.currentTime=0;startAmbience();document.body.classList.toggle('rainy',rainMode);const b=document.querySelector<HTMLButtonElement>('[data-do="rain"]');if(b)b.setAttribute('aria-label',rainMode?'إيقاف المطر':'المطر')}
+function roomPop(title:string,text:string,img=''){pop((img?'<img class="roomDetail" src="'+img+'">':'')+titleAr(title)+ar(text)+little('رجوع للغرفة','room'),'room')}
 function pop(s:string,kind=''){
  modal.dataset.kind=kind
  $('dialog section').innerHTML=s
@@ -247,6 +256,15 @@ document.addEventListener('click',e=>{
  if(a.startsWith('ink'))ink(n,b)
  if(a.startsWith('page')){page=n;show(4)}
  if(a==='calendar')calendar()
+ if(a==='room'){modal.close();show(0)}
+ if(a==='letter'){modal.close();show(4)}
+ if(a==='memory'){modal.close();show(10)}
+ if(a==='garden')roomPop('حديقة سمسم','حتى المكان اللي بيه ورد، صار يشبهچ… هادئ، ملوّن، وبي تفاصيل صغيرة ما ينتبه إلها غيري.','./garden.webp')
+ if(a==='house')roomPop('بيت الدمى','لو علاقتنا بيت صغير، كل غرفة بيها نسخة من سوالفنا: ضحكة، عتب، رسمة، وبالأخير مكان نرجع له سوه.','./doll.webp')
+ if(a==='mirror')roomPop('من المرآة','أشوفچ بهدوءچ، بعنادچ، وبكل التفاصيل اللي تخليچ زينب/سمسم الوحيدة اللي ما تنعاد. اليوم أريدچ تشوفين نفسچ بعيني.','')
+ if(a==='kitten')roomPop('القطة الفضولية','حتى القطة تعرف: كل ما تفتحين باب جديد، أكو شي حلو ينتظرچ. لا تستعجلين… الغرفة كلها إلچ.','')
+ if(a==='rain')toggleRain()
+ if(a==='birds')startAmbience()
  if(a==='stars')room()
  if(a==='reward'&&seen.size===30)reveal(18)
  if(a==='studio')openStudio()
@@ -278,7 +296,7 @@ function tick(){
  if(unlocked||!Number.isFinite(base))return
  const seconds=Math.ceil((target-base-performance.now())/1000)
  if(seconds<=0){
-   unlocked=true;clearInterval(clock);($('#dome') as HTMLDialogElement).close();show(0)
+   unlocked=true;clearInterval(clock);document.querySelector<HTMLDialogElement>('#dome')?.close();show(0)
    return
  }
  document.querySelectorAll('strong').forEach((el,k)=>{

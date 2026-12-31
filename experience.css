@@ -20,11 +20,11 @@ h3{font-size:clamp(25px,3.7vh,32px);margin:6px auto}
 .paperNav button{border:1px solid #ffffff30;background:#101631ad;border-radius:50%;font-size:14px}
 .paperNav [aria-current=true]{color:#17142c;background:var(--gold)}
 main section{min-width:0;flex-shrink:0}
-dialog:not(#studio){max-height:88vh;max-height:88dvh;width:min(94vw,510px);padding:43px 16px 18px;overscroll-behavior:contain;scrollbar-width:thin}
-dialog:not(#studio) .label{margin:8px auto 18px}
-dialog:not(#studio) p{font-size:clamp(21px,2.8vh,26px);line-height:1.65;margin:10px auto}
-dialog:not(#studio) .sketch{width:min(58vw,27vh,235px)}
-dialog:not(#studio) .little{font-size:18px}
+dialog:not(#studio,#dome){max-height:88vh;max-height:88dvh;width:min(94vw,510px);padding:43px 16px 18px;overscroll-behavior:contain;scrollbar-width:thin}
+dialog:not(#studio,#dome) .label{margin:8px auto 18px}
+dialog:not(#studio,#dome) p{font-size:clamp(21px,2.8vh,26px);line-height:1.65;margin:10px auto}
+dialog:not(#studio,#dome) .sketch{width:min(58vw,27vh,235px)}
+dialog:not(#studio,#dome) .little{font-size:18px}
 dialog section{animation:appear .45s ease both}
 #close{z-index:2;position:sticky;float:right;margin:-40px -10px 0 -40px;top:-38px;border-radius:50%;background:#191935ee}
 .tiles,.days,.skyGrid{display:grid;gap:7px;margin:14px auto}
@@ -82,7 +82,7 @@ dialog section{animation:appear .45s ease both}
 @media(max-width:365px){
 [data-scene="0"] #date{font-size:9px} header{padding-inline:12px}
 [data-scene] aside{gap:5px}
-dialog:not(#studio){padding-inline:12px}
+dialog:not(#studio,#dome){padding-inline:12px}
 .tiles button{font-size:17px}
 }
 @media(max-height:500px) and (orientation:landscape){
@@ -103,3 +103,22 @@ button{-webkit-tap-highlight-color:transparent}
 #inks button:disabled:before{content:'✓ '}
 .satellites{position:absolute;top:14%;left:12%;width:76%;font-size:24px;color:#ffdfa7;animation:glint 1.8s ease infinite alternate}
 @media(max-width:365px){.tiles button{font-size:16px}}
+#motion{border:1px solid #ffe2ab73;color:var(--gold);background:var(--glass);display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;border-radius:25px}
+#motion span{font-size:17px}
+#motion.live{border-color:#ffe0a3;box-shadow:0 0 17px #f7ba7366}
+[data-scene] #motion span{display:none}
+[data-scene] #motion{padding:0}
+[data-scene="0"] #date{display:none}
+[data-scene="0"] header{justify-content:flex-end}
+main .moon{translate:calc(var(--mx,0)*26px) calc(var(--my,0)*16px);rotate:calc(var(--mx,0)*-9deg)}
+dialog#dome{position:fixed;inset:0;background:#050924;width:100%;height:100%;height:100dvh;max-height:none;max-width:none;padding:0;border:0;margin:0;overflow:hidden;border-radius:0;backdrop-filter:none}
+#sphere{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:auto;touch-action:none;cursor:grab}
+#sphere:active{cursor:grabbing}
+#exitSky,.skyTools button{position:relative;background:#0a0d2cad;color:var(--gold);border:1px solid #ffe3b581;border-radius:28px}
+#exitSky{position:absolute;top:max(env(safe-area-inset-top),20px);right:max(env(safe-area-inset-right),20px);font-size:25px;z-index:1}
+.skyTools{position:absolute;bottom:max(env(safe-area-inset-bottom),24px);left:0;width:100%;padding:0 10px;pointer-events:none;font-size:21px;text-shadow:0 1px 7px #060928}
+.skyTools button{pointer-events:auto;font-size:18px;margin:9px 5px 0;padding:2px 16px}
+#skyStatus{margin:auto;background:radial-gradient(ellipse,#070822aa,transparent 74%)}
+@media(max-width:385px){#motion span{display:none}#motion{padding:0}[data-scene] aside{gap:4px}header{padding-inline:10px}}
+@media(max-height:500px) and (orientation:landscape){.skyTools{bottom:7px;font-size:17px}.skyTools button{margin-top:2px}.skyTools #skyStatus{display:inline-block;padding-inline:8px}#motion span{display:none}header{justify-content:space-between}#back{margin-right:auto}}
+@media(prefers-reduced-motion:reduce){#sky{scale:1!important}}

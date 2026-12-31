@@ -5,9 +5,14 @@
 </head><body>
 <div id="sky"></div><canvas aria-hidden="true"></canvas>
 <header><button id="back" aria-label="Previous scene">←</button><div id="date"><b>✧</b> 31 DEC 2026</div>
-<aside><button hidden id="calendar" aria-label="January letters" data-do="calendar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 10H21M12 12v7M9 15h6"/></svg></button><button id="draw" aria-label="Open sketchbook" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4"><path d="M3 21L5 15L17 3Q21 1 21 7L9 19Z M5 15L9 19 M15 5L19 9 M13 21H22"/></svg></button><button id="sound" aria-label="Music controls" aria-expanded="false"><i></i><i></i><i></i><i></i><i></i><span>Sound off</span></button>
+<aside><button id="motion" aria-label="حرّكي السما"><svg width="25" height="25" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.45"><circle cx="16" cy="16" r="9.4"/><ellipse cx="16" cy="16" rx="15" ry="4.8" transform="rotate(-32 16 16)"/><path d="M24 1v7M21 4h6"/></svg><span lang="ar">حرّكي السما</span></button><button hidden id="calendar" aria-label="January letters" data-do="calendar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6M17 2v6M3 10H21M12 12v7M9 15h6"/></svg></button><button id="draw" aria-label="Open sketchbook" hidden><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.4"><path d="M3 21L5 15L17 3Q21 1 21 7L9 19Z M5 15L9 19 M15 5L19 9 M13 21H22"/></svg></button><button id="sound" aria-label="Music controls" aria-expanded="false"><i></i><i></i><i></i><i></i><i></i><span>Sound off</span></button>
 <button id="map" aria-label="My discoveries"><svg width="25" height="25" viewBox="0 0 28 28" fill="none" stroke="currentColor"><path d="M5 19L10 6L17 15L24 8M17 15L21 23"/><g fill="currentColor"><circle cx="5" cy="19" r="2"/><circle cx="10" cy="6" r="2"/><circle cx="17" cy="15" r="2"/><circle cx="24" cy="8" r="1.6"/><circle cx="21" cy="23" r="1.6"/></g></svg></button></aside></header>
 <div id="mixer" hidden><button id="play">Play</button><input type="range" aria-label="Volume" value="55"><button id="mute">Mute</button><small role="status"></small></div>
 <main tabindex="-1"></main><footer aria-label="Scene progress"></footer>
 <dialog><button id="close" aria-label="Close">×</button><section></section></dialog>
-<dialog id="studio"></dialog><script type="module" src="./main.ts"></script></body></html>
+<dialog id="studio"></dialog><dialog id="dome" aria-label="السما والقمر">
+<canvas id="sphere" aria-label="اسحبي لتحريك السما"></canvas>
+<button id="exitSky" aria-label="رجوع">×</button>
+<div class="skyTools" lang="ar" dir="rtl"><div id="skyStatus" role="status">حرّكي التلفون أو اسحبي السما بإصبعچ</div>
+<button id="sensor" aria-pressed="false">تفعيل الميلان</button><button id="centerSky">رجّعي القمر</button></div>
+</dialog><script type="module" src="./main.ts"></script></body></html>

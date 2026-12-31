@@ -1,7 +1,11 @@
+import {motion} from './motion'
+import {sphere} from './sphere'
 export function universe(){
  const c=document.querySelector('canvas')!,g=c.getContext('2d')!
+ const move=motion()
+ let render:ReturnType<typeof sphere>|undefined
  const reduce=matchMedia('(prefers-reduced-motion: reduce)')
- let w=0,h=0,last=0,x=0,y=0,zoom=0,scene=-1,birth=0
+ let w=0,h=0,last=0,zoom=0,scene=-1,birth=0
  const stars=Array.from({length:640},()=>[Math.random(),Math.random(),Math.random(),Math.random()*6])
  function resize(){
    w=innerWidth;h=innerHeight
@@ -9,15 +13,23 @@ export function universe(){
    c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0)
  }
  resize();addEventListener('resize',resize)
- addEventListener('pointermove',e=>{x=e.clientX/w-.5;y=e.clientY/h-.5})
  function frame(ms:number){
    requestAnimationFrame(frame)
-   if(ms-last<(reduce.matches?500:w<600?40:33))return
+   if(document.hidden||ms-last<(reduce.matches&&!document.querySelector('#dome[open]')?450:30))return
    last=ms
    const t=reduce.matches?0:ms/1000
+   const {x,y,roll,open,view}=move(ms)
+   if(open){
+     render??=sphere()
+     render(view,t)
+     return
+   }
    const n=Math.min(stars.length,Math.floor(w*h/1700)+115)
    g.clearRect(0,0,w,h)
    zoom=reduce.matches?0:zoom*.89
+   g.save()
+   g.translate(w/2,h/2);g.rotate(roll*.012);g.translate(-w/2,-h/2)
+   const wrap=(v:number,range:number)=>((v+12)%(range+24)+range+24)%(range+24)-12
    for(let i=0;i<n;i++){
      const [a,b,z,p]=stars[i]
      const galaxy=[1,2,5,6,10].includes(scene)&&i%2===0
@@ -25,14 +37,17 @@ export function universe(){
      const angle=a*.45+z*6+i%3*2.094+t*.045
      const u=galaxy?Math.cos(angle)*radius:(a-.5)*w
      const v=galaxy?Math.sin(angle)*radius*.46-u*.28+b*32-16:(b-.5)*h
-     const X=w/2+u*(1+zoom*z)+(reduce.matches?0:x*20*z+Math.sin(t*.2+p)*5)
-     const Y=h/2+v*(1+zoom*z)+(reduce.matches?0:y*20*z+Math.cos(t*.17+p)*6)
+     const depth=14+z*z*118
+     const px=w/2+u*(1+zoom*z)+x*depth+Math.sin(t*.2+p)*5
+     const py=h/2+v*(1+zoom*z)+y*depth+Math.cos(t*.17+p)*6
+     const X=galaxy?px:wrap(px,w),Y=galaxy?py:wrap(py,h)
      const r=.32+z*z*1.18
      g.globalAlpha=.58+.39*Math.sin(t*(.65+a)+p)
      g.fillStyle=i%3?'#fff9ee':'#ffdb97'
      g.beginPath();g.arc(X,Y,r,0,7);g.fill()
      if(i%19===0){g.fillRect(X-.45,Y-r*4,.9,r*8);g.fillRect(X-r*3,Y-.4,r*6,.8)}
    }
+   g.restore()
    if(!reduce.matches){
      const p=t%8
      if(p<1.6){

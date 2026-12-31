@@ -23,3 +23,5 @@ The pencil opens a sketchbook with seven animated SVG studies, a freehand canvas
 The original nine paragraphs remain in letter.ts. The twenty-page letter and finale are in story.ts. The discovery prompts, thirty stars and thirty-one daily letters live in notes.ts. January follows Baghdad calendar days. Previously released dates stay open, including after January. The January calendar is independent of the twenty discoveries.
 
 The star map links to every discovery. The twenty badges unlock the finale, with progress kept locally per browser and origin. Replay preserves the collection. Drawings are exported by the visitor and not sent to a server.
+
+The star field follows device orientation when sensor readings are provided. The planet opens a 360° view with drag, keyboard navigation, tilt controls and recentering. Permission-gated browsers may require a tap. All orientation processing runs on device.

@@ -275,7 +275,7 @@ function tick(){
  if(unlocked||!Number.isFinite(base))return
  const seconds=Math.ceil((target-base-performance.now())/1000)
  if(seconds<=0){
-   unlocked=true;clearInterval(clock);show(0)
+   unlocked=true;clearInterval(clock);($('#dome') as HTMLDialogElement).close();show(0)
    return
  }
  document.querySelectorAll('strong').forEach((el,k)=>{

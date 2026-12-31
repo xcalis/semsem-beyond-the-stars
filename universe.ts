@@ -32,7 +32,7 @@ export function universe(){
    const wrap=(v:number,range:number)=>((v+12)%(range+24)+range+24)%(range+24)-12
    for(let i=0;i<n;i++){
      const [a,b,z,p]=stars[i]
-     const galaxy=[1,2,5,6,10].includes(scene)&&i%2===0
+     const galaxy=[1,2,5,6,11].includes(scene)&&i%2===0
      const radius=z*Math.min(w,h)*.64
      const angle=a*.45+z*6+i%3*2.094+t*.045
      const u=galaxy?Math.cos(angle)*radius:(a-.5)*w

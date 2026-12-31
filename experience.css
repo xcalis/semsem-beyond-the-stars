@@ -66,8 +66,8 @@ dialog section{animation:appear .45s ease both}
 .study12.finished path:nth-child(n+3){animation:grow 3.2s ease both;transform-origin:center;transform-box:fill-box}
 .study12.finished path:nth-child(odd){animation-delay:.4s}
 .study16,.study17{color:#ffe4a6;filter:drop-shadow(0 0 7px #ffc477)!important}
-[data-scene="10"]>canvas{opacity:.13;transition:opacity 7s}
-[data-scene="10"] #sky{opacity:.27;transition:opacity 6s}
+[data-scene="11"]>canvas{opacity:.13;transition:opacity 7s}
+[data-scene="11"] #sky{opacity:.27;transition:opacity 6s}
 .lastPage p{line-height:1.6;margin:12px auto}
 .lastPage p:nth-of-type(6){color:var(--gold);font-size:clamp(30px,5vh,52px)}
 .lastPage blockquote{font-size:clamp(26px,4vh,38px);color:#ffedca}

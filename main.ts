@@ -1,3 +1,4 @@
+import {memory,animateMemory} from './memory'
 import {pages,ending} from './story'
 import {clues,whispers,january,reasons} from './notes'
 import type {Sketch} from './illustrations'
@@ -30,7 +31,7 @@ const ar=(s:string)=>'<p lang="ar" dir="rtl">'+s+'</p>'
 const button=(label:string,action='next')=>`<button class="cta" data-do="${action}">${label} <span>⟶</span></button>`
 const quote=(s:string)=>'<blockquote>“'+s+'”</blockquote>'
 const sign='<small>Developed By Ali Safaa Hussein</small>'
-const names=['The Void','The Portal','Her Name','The Secret Envelope','The Letter','The Constellation','The Hidden Room','Just Your Existence','The New Year','The Final Message','The Secret Ending']
+const names=['The Void','The Portal','Her Name','The Secret Envelope','The Letter','The Constellation','The Hidden Room','Just Your Existence','The New Year','The Final Message','A Little Memory','The Secret Ending']
 const points=[[50,85],[18,56],[10,27],[30,12],[50,29],[70,12],[90,27],[82,56]]
 function chart(){
  const path=points.slice(0,count).map(([x,y])=>x+','+y).join(' ')+(count===8?' 50,85':'')
@@ -60,7 +61,7 @@ function counter(){
 function remember(n:number){
  if(n<0||n>=20)return
  keep('semsem2027',found,n);counter()
- if(scene===9&&found.size===20){
+ if(scene===10&&found.size===20){
    const end=main.querySelector<HTMLButtonElement>('.cta')
    if(end){end.dataset.do='next';end.innerHTML='Secret ending ⟶'}
  }
@@ -88,15 +89,16 @@ function content(){
  <input aria-label="New year code" autocomplete="off" inputmode="numeric" maxlength="4" required><div role="status" lang="ar"></div>${button('Unlock','code')}</form>`
  case 7:return sketch('birds')+ar(letter[6])+quote(letter[7])+button('Make a wish')+links(9,10)
  case 8:return picture('flower',5)+'<h2>2027</h2>'+ar('أتمنّى هالسنة كل شي ببالچ يصير، حتى اللي ما حچيتيه لأحد.')+button('One last note')+little('✉ افتحي رسائل يناير','calendar')
- case 9:return picture('rose',14)+quote(letter[8])+sign+button(found.size===20?'Secret ending':'Find the secrets',found.size===20?'next':'map')+links(8,19)+little('إعادة الرحلة','replay')
- case 10:return '<div class="lastPage">'+sketch('heart')+ending.map((s,i)=>i===8?quote(s):ar(s)).join('')+sign+'</div>'+little('✧ افتحي دفتر الرسم، دورچ هسّه','studio')+little('✉ رسائل يناير','calendar')+button('Replay','replay')
+ case 9:return picture('rose',14)+quote(letter[8])+button('One more thing')
+ case 10:return memory()+sign+button(found.size===20?'Secret ending':'Find the secrets',found.size===20?'next':'map')+links(8,19)+little('إعادة الرحلة','replay')
+ case 11:return '<div class="lastPage">'+sketch('heart')+ending.map((s,i)=>i===8?quote(s):ar(s)).join('')+sign+'</div>'+little('✧ افتحي دفتر الرسم، دورچ هسّه','studio')+little('✉ رسائل يناير','calendar')+button('Replay','replay')
  default:return ''
  }
 }
 function show(i:number){
- if(!unlocked||i<0||i>10||i===10&&found.size<20||i===6&&count<8&&!found.has(1))return
+ if(!unlocked||i<0||i>11||i===11&&found.size<20||i===6&&count<8&&!found.has(1))return
  if(i===4&&scene!==4)page=scene===5?pages.length-1:0
- scene=i;fly(i);soundtrack.finale(i===10)
+ scene=i;fly(i);soundtrack.finale(i===11)
  document.body.dataset.scene=String(i)
  $('#back').hidden=!i
  $('#date').hidden=!!i
@@ -106,7 +108,8 @@ function show(i:number){
  main.innerHTML='<section>'+(i?'<div class="label">'+names[i]+'</div>':'')+content()+'</section>'
  $('footer').innerHTML=names.map((name,j)=>`<i class="${i===j?'active':''}"></i>`).join('')+'<span class="sr">'+names[i]+'</span>'
  draw(main)
- if(i===10&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ if(i===10)animateMemory($('.memory'))
+ if(i===11&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
    main.querySelectorAll<HTMLElement>('.lastPage p,.lastPage blockquote,.lastPage small').forEach((line,j)=>{
      const rtl=line.lang==='ar',delay=1300+j*1450
      line.animate([{clipPath:rtl?'inset(0 0 0 100%)':'inset(0 100% 0 0)',opacity:.1},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:1350,delay,fill:'both'})
@@ -130,10 +133,10 @@ function pop(s:string,kind=''){
  modal.scrollTop=0
  draw(modal)
 }
-const returnMap=()=>little('خريطة الأسرار · '+found.size+' من 20','map')+(found.size===20?button('Secret ending','goto10'):'')
+const returnMap=()=>little('خريطة الأسرار · '+found.size+' من 20','map')+(found.size===20?button(scene===10?'Secret ending':'One more thing',scene===10?'goto11':'goto10'):'')
 function discoveries(){
  pop('<div class="label">Discoveries · '+found.size+' / 20</div>'+titleAr('أسرار سمسم')+
- (found.size===20?button('Secret ending','goto10'):ar('اختاري أي سرّ. كل ما تكتشفين واحد، تضيء نجمته.'))+
+ (found.size===20?button(scene===10?'Secret ending':'One more thing',scene===10?'goto11':'goto10'):ar('اختاري أي سرّ. كل ما تكتشفين واحد، تضيء نجمته.'))+
  '<div class="tiles">'+clues.map((s,n)=>`<button lang="ar" dir="rtl" class="${found.has(n)?'done':''}" data-do="item${n}">${badge(n)} ${s}</button>`).join('')+'</div>'+little('✉ رسائل يناير','calendar'),'map')
 }
 const items:Sketch[]=['quill','heart','moon','butterfly','book','flower','comet','planet','hand','heart','heart','cat','tree','artist','bouquet','hand','signature','signature','moon','dawn']

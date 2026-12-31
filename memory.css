@@ -1,0 +1,17 @@
+[data-scene="10"] #sky{opacity:.42;transform:scale(1.12)}
+[data-scene="10"] .label{margin:8px auto 4px}
+.keepsake{position:relative;width:min(99%,58vh,580px);margin:auto;aspect-ratio:1024/728;filter:drop-shadow(2px 13px 18px #02031c75)}
+.keepsake canvas,.keepsake .stylus{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.keepsake .stylus{overflow:visible;filter:drop-shadow(6px 9px 4px #19153577)}
+#nib{opacity:0}
+.inkControl{margin:8px auto 2px;padding:0 20px;background:#211f49b8;border-radius:30px;color:var(--gold);border:1px solid #ffdeaa88;font-size:19px}
+.memoryText{max-width:565px;margin:8px auto 0}
+.memoryText h3{margin:10px auto;font-size:clamp(28px,4vh,40px)}
+.memoryText p{font-size:clamp(21px,2.8vh,28px);line-height:1.65;margin:12px auto;max-width:490px}
+.memoryText p:nth-of-type(1),.memoryText p:nth-of-type(3){color:#ffe1aa;font-size:clamp(25px,3.4vh,35px)}
+.memoryText p:nth-of-type(1){border-top:1px solid #fce3b455;padding-top:18px;margin-top:24px}
+.memoryText p:nth-of-type(3){border-bottom:1px solid #fce3b455;padding-bottom:18px;margin-bottom:24px}
+.memory:not(.written) .memoryText,.memory:not(.written)~*{display:none}
+.memory.written .memoryText{animation:appear 1s .4s ease both}
+[data-scene="10"] section:has(.memory:not(.written)){align-self:flex-start}
+@media(max-height:500px){.keepsake{width:min(78vw,65vh)}}

@@ -13,8 +13,8 @@
 [data-scene="4"] article{animation:page .9s ease both;transform-origin:left center}
 [data-scene="6"] .key .sketch{width:min(62vw,32vh)}
 [data-scene="8"] h2{animation:shimmer 3s ease-in-out infinite}
-[data-scene="10"] .infinity{font-size:min(22vw,11vh)}
-[data-scene="10"] p{font-size:clamp(21px,3vh,29px)}
+[data-scene="11"] .infinity{font-size:min(22vw,11vh)}
+[data-scene="11"] p{font-size:clamp(21px,3vh,29px)}
 [data-do=studio]{font:22px Amiri;margin-top:12px;color:var(--gold);border-bottom:1px solid #ffddaa82}
 #studio{width:min(94vw,560px);padding:48px 14px 18px;max-height:94dvh;overflow:auto}
 #studio .label{margin-bottom:20px}

@@ -7,7 +7,7 @@ body{margin:0;height:100vh;height:100dvh;display:grid;grid-template-rows:auto mi
 [data-scene] #sky{transform:scale(1.05)}
 :is([data-scene="1"],[data-scene="5"],[data-scene="6"]) #sky{transform:scale(1.8);opacity:.28;filter:hue-rotate(30deg)}
 :is([data-scene="2"],[data-scene="3"],[data-scene="4"],[data-scene="7"],[data-scene="9"]) #sky{opacity:.57;transform:scale(1.17)}
-[data-scene="10"] #sky{filter:hue-rotate(38deg);opacity:.65}
+[data-scene="11"] #sky{filter:hue-rotate(38deg);opacity:.65}
 button,input{font:inherit;color:inherit;touch-action:manipulation}
 button{background:none;border:0;cursor:pointer;min-width:44px;min-height:44px;padding:0;transition:background .3s,color .3s,scale .3s}
 button:hover:not(:disabled){color:var(--gold);scale:1.045}

@@ -1,8 +1,11 @@
+import {sketch,draw} from './illustrations'
+import {studio} from './studio'
 import {letter} from './letter'
 import '@fontsource/cinzel/latin-400.css'
 import '@fontsource/cormorant-garamond/latin-500-italic.css'
 import '@fontsource/amiri/arabic-400.css'
 import './style.css'
+import './art.css'
 import {music} from './music'
 import {universe} from './universe'
 
@@ -43,16 +46,16 @@ function content(){
  switch(scene){
  case 0:return title+ar('كل عام وإنتِ بخير يا سمسم')+button('Begin journey')
  case 1:return '<button class="portal" data-do="next" aria-label="Enter portal">✧</button>'+ar('لمسي النجمة وادخلي لعالمچ')
- case 2:return '<div class="name" lang="ar">سمسم<button class="hiddenStar" data-do="find" aria-label="Golden star">✦</button></div>'+quote(letter[0])+button('A letter for you')
- case 3:return '<button class="envelope" aria-label="Open letter" data-do="open"><span>✧</span></button>'+ar('إلچ وحدچ… افتحي الختم')
+ case 2:return sketch('butterfly')+'<div class="name" lang="ar">سمسم<button class="hiddenStar" data-do="find" aria-label="Golden star">✦</button></div>'+quote(letter[0])+button('A letter for you')
+ case 3:return sketch('quill')+'<button class="envelope" aria-label="Open letter" data-do="open"><span>✧</span></button>'+ar('إلچ وحدچ… افتحي الختم')
  case 4:return '<article><small>'+(page+1)+' / 3</small>'+(page===0?ar(letter[1])+ar(letter[2]):page===1?ar(letter[3])+quote(letter[4]):ar(letter[5]))+'</article>'+(page<2?button('Turn the page','turn'):button('Follow the stars'))
  case 5:return chart()+(count===8?ar('هذا الگلب مفتاح الغرفة… رمزه ٢٠٢٧')+button('Hidden room'):ar('لمسي كل نجمة تلمع حتى يكتمل الرسم'))
- case 6:return found.has(1)?'<button class="key" data-do="key" aria-label="Moon pendant">'+moon+'</button>'+ar('ورا الهلال مخبّي لج كلمة')+button('Keep going'):`<form><div class="lock">◇</div>${ar('اكتبي رقم السنة الجديدة')}
+ case 6:return found.has(1)?'<button class="key" data-do="key" aria-label="Moon pendant">'+sketch('moon')+'</button>'+ar('ورا الهلال مخبّي لج كلمة')+button('Keep going'):`<form><div class="lock">◇</div>${ar('اكتبي رقم السنة الجديدة')}
 <input aria-label="New year code" autocomplete="off" inputmode="numeric" maxlength="4" required><div role="status" lang="ar"></div>${button('Unlock','code')}</form>`
- case 7:return '<div class="world"></div>'+ar(letter[6])+quote(letter[7])+button('Make a wish')
- case 8:return '<h2>2027</h2>'+ar('أتمنّى هالسنة كل شي ببالچ يصير، حتى اللي ما حچيتيه لأحد.')+button('One last note')
- case 9:return moon+quote(letter[8])+sign+button(found.size===3?'Secret ending':'Find the secrets',found.size===3?'next':'map')+ '<button data-do="replay">Replay</button>'
- case 10:return '<div class="infinity">∞</div>'+ar('سمسم، عادةً من أخلّص شغلي أسدّ اللابتوب وأنام. بس هالليلة، خلّصت كلشي وبقيت أنتظر تصير الـ١٢… أريد أعرف، ابتسمتي؟ ❤️')+sign+button('Replay','replay')
+ case 7:return sketch('birds')+ar(letter[6])+quote(letter[7])+button('Make a wish')
+ case 8:return sketch('flower')+'<h2>2027</h2>'+ar('أتمنّى هالسنة كل شي ببالچ يصير، حتى اللي ما حچيتيه لأحد.')+button('One last note')
+ case 9:return sketch('rose')+quote(letter[8])+sign+button(found.size===3?'Secret ending':'Find the secrets',found.size===3?'next':'map')+ '<button data-do="replay">Replay</button>'
+ case 10:return sketch('heart')+'<div class="infinity">∞</div>'+ar('سمسم، عادةً من أخلّص شغلي أسدّ اللابتوب وأنام. بس هالليلة، خلّصت كلشي وبقيت أنتظر تصير الـ١٢… أريد أعرف، ابتسمتي؟ ❤️')+sign+'<button data-do="studio" lang="ar">✧ افتحي دفتر الرسم، دورچ هسّه</button>'+button('Replay','replay')
  default:return ''
  }
 }
@@ -63,10 +66,13 @@ function show(i:number){
  document.body.dataset.scene=String(i)
  $('#back').hidden=!i
  $('#date').hidden=!!i
+ $('#date').innerHTML='<b>✧</b> 01 JAN 2027'
  $('#map').hidden=false
  $('#map').dataset.total=String(found.size)
  main.innerHTML='<section>'+(i?'<div class="label">'+names[i]+'</div>':'')+content()+'</section>'
  $('footer').innerHTML=names.map((name,j)=>`<i class="${i===j?'active':''}"></i>`).join('')+'<span class="sr">'+names[i]+'</span>'
+ $('#draw').hidden=false
+ draw(main)
  main.scrollTop=0
  main.focus({preventScroll:true})
 }
@@ -77,6 +83,7 @@ function pop(s:string){
 function discoveries(){
  pop('<div class="label">Discoveries · '+found.size+' / 3</div>'+['النجمة يم اسمچ','ارسمي الگلب وافتحي الغرفة','المسي هلال الغرفة'].map((s,i)=>`<button class="hint" lang="ar" dir="rtl" data-do="goto${[2,5,found.has(1)?6:5][i]}">${found.has(i)?'✦':'✧'} &nbsp; ${s}</button>`).join('')+(found.size===3?button('Secret ending','goto10'):''))
 }
+$('#draw').onclick=studio
 $('#close').onclick=()=>modal.close()
 $('#map').onclick=discoveries
 $('#back').onclick=()=>{if(scene===4&&page>0){page--;show(4)}else show(scene-1)}
@@ -85,6 +92,7 @@ document.addEventListener('click',e=>{
  const a=b?.dataset.do
  if(!a||!b)return
  if(a.startsWith('goto')){modal.close();show(+a.slice(4))}
+ if(a==='studio')studio()
  if(a==='listen')void play()
  if(a==='turn'){page++;show(4)}
  if(a==='next')show(scene+1)
@@ -109,6 +117,8 @@ main.onsubmit=e=>{
 $('#map').hidden=$('#back').hidden=true
 main.innerHTML='<section>'+title+ar('سمسم، هديّتچ تنفتح بنصّ الليل')+
  '<div id="clock" role="timer">'+['Hours','Minutes','Seconds'].map(u=>'<div><strong>––</strong><small>'+u+'</small></div>').join('<em>:</em>')+'</div><div id="zone">01 JAN 2027 · BAGHDAD</div><button class="listen" data-do="listen">♫ &nbsp; لمسي الشاشة للموسيقى</button></section>'
+document.body.insertAdjacentHTML('beforeend',sketch('rose','flora left')+sketch('flower','flora right'))
+draw(document)
 const target=Date.parse('2027-01-01T00:00:00+03:00')
 let base=NaN,busy=false
 function tick(){
@@ -133,7 +143,7 @@ async function sync(){
    const time=Date.parse(response.headers.get('date')||'')
    if(!response.ok||!Number.isFinite(time))throw Error()
    base=time-performance.now()
-   $('#zone').textContent='01 JAN 2027 · BAGHDAD'
+   if(!unlocked)$('#zone').textContent='01 JAN 2027 · BAGHDAD'
    tick()
  }catch{
    if(!Number.isFinite(base)){$('#zone').textContent='بانتظار الاتصال بالإنترنت';setTimeout(sync,3000)}

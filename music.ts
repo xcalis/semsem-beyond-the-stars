@@ -35,6 +35,9 @@ export function music(){
    update()
  }
  ctx.onstatechange=update
+ document.addEventListener('touchend',e=>{
+   if(wanted&&ctx.state!=='running'&&!(e.target as Element).closest('#mixer,#sound'))void start()
+ },{passive:true})
  document.addEventListener('click',e=>{
    const t=e.target as Element
    if(!t.closest('#mixer,#sound')){

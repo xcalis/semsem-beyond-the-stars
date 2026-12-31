@@ -15,3 +15,5 @@ Use Node 24, npm ci and npm run dev. Run npm run build for type checking and pro
 ## Credits
 
 Sky artwork created with OpenAI Image Generation. Instrumental generated with Sound. Amiri, Cinzel and Cormorant Garamond are bundled through Fontsource. Font licenses are included in public/.
+
+The pencil opens a sketchbook with seven animated SVG studies, a freehand canvas, undo, five inks and PNG export. Artwork is drawn locally in the browser. No artwork is uploaded.
